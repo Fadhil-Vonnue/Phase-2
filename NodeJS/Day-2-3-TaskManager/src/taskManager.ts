@@ -27,6 +27,7 @@ export async function addTask(jsonData: Task) {
         let dataArr = await readFromFile();
         let data = { tasks: dataArr };
         let maxID = 100;
+        jsonData.status = "Pending";
         if (dataArr !== undefined) {
             dataArr.map((el) => {
                 maxID = Math.max(maxID, el.id ? el.id : 0);
@@ -37,19 +38,41 @@ export async function addTask(jsonData: Task) {
             jsonData.id = maxID;
             data = { tasks: [jsonData] };
         }
-        console.log("BEFORE WRITEFILE");
         await writeToFile(data);
+        console.log("SUCCESSS");
     } catch (err) {
         console.error(err);
     }
 }
-export async function listTasks() {
+export async function updateTask(jsonData: Task) {
     try {
+        let flag = false;
         const data = await readFromFile();
         if (data != undefined) {
-            for (const el of data) {
-                console.log(el);
-            }
+            data.map((el) => {
+                if (el.id === jsonData.id) {
+                    flag = true;
+                    el.description = jsonData.description;
+                }
+                return el;
+            });
+            const data1 = { tasks: data };
+            await writeToFile(data1);
+            return flag;
+        }
+    } catch (err) {
+        console.error(err);
+    }
+}
+export async function listTasks(id?: number) {
+    try {
+        const data = await readFromFile();
+        if (id != undefined) {
+            const newData = data?.filter((el) => el.id == id);
+            return newData;
+        }
+        if (data != undefined) {
+            return data;
         }
     } catch (err) {
         console.error(err);
@@ -109,7 +132,7 @@ export async function filterTasks() {
 }
 export type Task = {
     id?: number;
-    status: "Pending" | "Completed";
+    status?: "Pending" | "Completed";
     description: string;
 };
 const task1: Task = {

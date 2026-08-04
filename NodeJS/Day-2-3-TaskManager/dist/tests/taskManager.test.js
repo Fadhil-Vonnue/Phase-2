@@ -1,6 +1,6 @@
-import * as taskModule from "../parseCommands.js";
-import * as envMod from "../taskManager.js";
-import { rl } from "../parseCommands.js";
+import * as taskModule from "../parseCommands";
+import * as envMod from "../taskManager";
+import { rl } from "../parseCommands";
 describe("Test command Parsing", () => {
     beforeEach(() => {
         jest.clearAllMocks();
