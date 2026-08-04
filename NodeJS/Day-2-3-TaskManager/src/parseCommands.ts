@@ -30,7 +30,6 @@ export async function commandParsing(arg: string) {
         case "Add":
             command = await rl.question(`Enter Task description  \n`);
             await taskOps.addTask({
-                status: "Pending",
                 description: command,
             });
             break;

@@ -1,5 +1,5 @@
 import readline from "node:readline/promises";
-import * as taskOps from "./taskManager.js";
+import * as taskOps from "./taskManager";
 export const rl = readline.createInterface({
     input: process.stdin,
     output: process.stdout,
@@ -14,7 +14,8 @@ async function askInput() {
     const command = await rl.question(`What's your command? \n`);
     if (command == "--exit") {
         rl.close();
-    } else {
+    }
+    else {
         await commandParsing(command);
         askInput();
     }
@@ -28,7 +29,6 @@ export async function commandParsing(arg) {
         case "Add":
             command = await rl.question(`Enter Task description  \n`);
             await taskOps.addTask({
-                status: "Pending",
                 description: command,
             });
             break;
