@@ -17,8 +17,10 @@ export const server = http.createServer(async (request, response) => {
         } else if (match) {
             const id = match[1].split(":")[1];
             const body = await taskModule.listTasks(Number(id));
-            if (body !== undefined) response.end(JSON.stringify(body));
-            else {
+            if (body !== undefined) {
+                response.setHeader("content-type", "application/json");
+                response.end(JSON.stringify(body));
+            } else {
                 response.statusCode = 204;
                 response.end("CONTENT IS EMPTY");
             }
