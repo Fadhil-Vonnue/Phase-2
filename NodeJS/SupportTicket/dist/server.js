@@ -1,13 +1,12 @@
 import express from "express";
 import * as ticketModule from "./ticketSupport.js";
-const app = express();
+export const app = express();
 app.use(express.json());
 app.get("/tickets{/:id}", async (req, res, next) => {
     try {
         if (req.params.id === undefined) {
             const result = await ticketModule.listTickets();
-            // res.status(result.status).send(result.body);
-            next();
+            res.status(result.status).send(result.body);
         }
         else {
             const result = await ticketModule.viewTicket(Number(req.params.id));
@@ -21,7 +20,10 @@ app.get("/tickets{/:id}", async (req, res, next) => {
 app.post("/tickets", async (req, res, next) => {
     try {
         const data = req.body;
-        if (data) {
+        if (data &&
+            "description" in data &&
+            "title" in data &&
+            "priority" in data) {
             const result = await ticketModule.createTicket(data);
             if (result)
                 res.status(200).send("Successfully Added");
@@ -29,7 +31,7 @@ app.post("/tickets", async (req, res, next) => {
                 res.status(500).send("Internal server error");
         }
         else {
-            res.status(500).send("Request received without body");
+            res.status(400).send("Bad Request");
         }
     }
     catch (err) {
@@ -79,7 +81,7 @@ app.patch("/tickets/assign/:id", async (req, res, next) => {
         next(err);
     }
 });
-app.delete("/tasks/:id", async (req, res, next) => {
+app.delete("/tickets/:id", async (req, res, next) => {
     try {
         if (req.params.id !== undefined &&
             !Number.isNaN(Number(req.params.id))) {
@@ -102,4 +104,6 @@ function errorHandler(err, req, res, next) {
 function onNotFound(req, res, next) {
     res.status(404).send("PAGE NOT FOUND");
 }
-app.listen(8080);
+if (process.env.NODE_ENV !== "test") {
+    app.listen(8080);
+}
