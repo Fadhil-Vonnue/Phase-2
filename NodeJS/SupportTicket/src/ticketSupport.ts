@@ -1,4 +1,5 @@
 import { readFile, writeFile } from "node:fs/promises";
+import { send } from "node:process";
 export async function readFromFile(
     filepath: string = "tickets.json"
 ): Promise<Ticket[] | undefined | false> {
@@ -52,32 +53,35 @@ export async function createTicket(ticket: TicketInput) {
         } else {
             await writeToFile({ tickets: [] });
         }
+        return true;
     } catch (err) {
         console.error(err);
+        return false;
     }
 }
 export async function listTickets() {
     try {
         const ticketArr = await readFromFile();
         if (ticketArr !== undefined && ticketArr) {
-            for (let ticket of ticketArr) console.log(ticket);
+            return { status: 200, body: ticketArr };
         } else {
-            console.log([]);
+            return { status: 204, body: [] };
         }
     } catch (err) {
         console.error(err);
+        return { status: 500, send: "Internal server error" };
     }
 }
 export async function viewTicket(id: number) {
     const dataArr = await readFromFile();
     if (dataArr !== undefined && dataArr) {
         const data = dataArr.filter((el) => el.id === id)[0];
-        if (data) console.log(data);
-        else console.log([]);
+        if (data) return { status: 200, body: data };
+        else return { status: 204, body: [] };
     } else if (dataArr === undefined) {
-        console.log([]);
+        return { status: 204, body: [] };
     } else {
-        console.log([]);
+        return { status: 500, send: "Internal server error" };
     }
 }
 export async function assign(id: number, assignee: string) {
@@ -90,21 +94,45 @@ export async function assign(id: number, assignee: string) {
             return data;
         });
         await writeToFile({ tickets: dataArr });
+        return true;
     } else {
         console.log("COULDNT ASSIGN");
+        return false;
+    }
+}
+export async function updateStatus(
+    id: number,
+    status: "Pending" | "Completed"
+) {
+    const dataArr = await readFromFile();
+    if (dataArr !== undefined && dataArr) {
+        dataArr.map((data) => {
+            if (data.id === id) {
+                data.status = status;
+            }
+            return data;
+        });
+        await writeToFile({ tickets: dataArr });
+        return true;
+    } else {
+        console.log("COULDNT ASSIGN");
+        return false;
     }
 }
 export async function deleteTask(id: number) {
     const dataArr = await readFromFile();
     if (dataArr !== undefined && dataArr) {
         const newDataArr = dataArr.filter((data) => data.id !== id);
-        if (newDataArr.length !== dataArr.length)
+        if (newDataArr.length !== dataArr.length) {
             await writeToFile({ tickets: newDataArr });
-        else {
+            return { status: 200, send: "Successfull Delete" };
+        } else {
             console.log("NOT FOUND");
+            return { status: 204, send: "Invalid ID" };
         }
     } else {
         console.log("COULDNT DELETE");
+        return { status: 500, send: "COULDNT DELETE" };
     }
 }
 type TicketInput = Omit<Ticket, "id" | "status" | "assignee">;
@@ -116,15 +144,3 @@ export type Ticket = {
     priority: "High" | "Medium" | "Low";
     assignee: string;
 };
-const ticket: TicketInput = {
-    title: "BUG",
-    priority: "Medium",
-    description: "BUG IN MY PC",
-};
-await createTicket(ticket);
-await listTickets();
-await viewTicket(111);
-await assign(102, "Rahul");
-await listTickets();
-await deleteTask(102);
-await listTickets();
