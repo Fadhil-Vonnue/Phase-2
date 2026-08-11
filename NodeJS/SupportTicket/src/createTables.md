@@ -15,10 +15,10 @@ CREATE TABLE categories(category_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY
 ## TICKETS TABLE
 
 ```
-CREATE TABLE tickets(ticket_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, title VARCHAR(30) NOT NULL,ticket_desc TEXT,priority VARCHAR(10), status VARCHAR(10),cust_id INT NOT NULL, FOREIGN KEY(cust_id) REFERENCES customers(cust_id),category_id INT NOT NULL, FOREIGN KEY(category_id) REFERENCES categories(category_id));
+CREATE TABLE tickets(ticket_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, title VARCHAR(30) NOT NULL,ticket_desc TEXT,priority VARCHAR(10) CHECK (priority IN ('High','Medium','Low')), status VARCHAR(10),cust_id INT NOT NULL, FOREIGN KEY(cust_id) REFERENCES customers(cust_id) ON DELETE CASCADE,category_id INT NOT NULL, FOREIGN KEY(category_id) REFERENCES categories(category_id) ON DELETE CASCADE);
 ```
 
-## USERABLE
+## USER TABLE
 
 ```
 CREATE TABLE users(user_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, name  VARCHAR(30) NOT NULL)
@@ -27,17 +27,17 @@ CREATE TABLE users(user_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, name  V
 ## ASSIGNMENTS TABLE
 
 ```
-CREATE TABLE assignments(ticket_id INT NOT NULL, user_id INT NOT NULL,FOREIGN KEY(user_id) REFERENCES users(user_id) );
+CREATE TABLE assignments(ticket_id INT NOT NULL, FOREIGN KEY(ticket_id) REFERENCES tickets(ticket_id) ON DELETE CASCADE, user_id INT NOT NULL,FOREIGN KEY(user_id) REFERENCES users(user_id) ON DELETE CASCADE );
 ```
 
 ## STATUS_HISTORY TABLE
 
 ```
-CREATE TABLE status_history(status_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,currentStatus VARCHAR(10) NOT NULL,previousState VARCHAR(10),ticket_id int NOT NULL, FOREIGN KEY(ticket_id) REFERENCES tickets(ticket_id),updatedBy INT NOT NULL, FOREIGN KEY(updatedBy) REFERENCES users(user_id));
+CREATE TABLE status_history(status_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,currentStatus VARCHAR(10) NOT NULL,previousStatus VARCHAR(10),ticket_id int NOT NULL, FOREIGN KEY(ticket_id) REFERENCES tickets(ticket_id) ON DELETE CASCADE,updatedBy INT NOT NULL, FOREIGN KEY(updatedBy) REFERENCES users(user_id) ON DELETE CASCADE);
 ```
 
 ## COMMENTS TABLE
 
 ```
-CREATE TABLE comments (comment_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY NOT NULL,comment_text TEXT, ticket_id INT NOT NULL,FOREIGN KEY(ticket_id) REFERENCES tickets(ticket_id));
+CREATE TABLE comments (comment_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY NOT NULL,comment_text TEXT, ticket_id INT NOT NULL,FOREIGN KEY(ticket_id) REFERENCES tickets(ticket_id) ON DELETE CASCADE);
 ```
