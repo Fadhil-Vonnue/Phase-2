@@ -1,0 +1,83 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  schemas  = ["supportticket"]
+}
+
+model assignments {
+  assignment_id Int     @id @default(autoincrement())
+  ticket_id     Int
+  user_id       Int
+  tickets       tickets @relation(fields: [ticket_id], references: [ticket_id], onDelete: Cascade, onUpdate: NoAction)
+  users         users   @relation(fields: [user_id], references: [user_id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@schema("supportticket")
+}
+
+model categories {
+  category_id Int       @id @default(autoincrement())
+  category    String    @db.VarChar(30)
+  tickets     tickets[]
+
+  @@schema("supportticket")
+}
+
+model comments {
+  comment_id   Int     @id @default(autoincrement())
+  comment_text String?
+  ticket_id    Int
+  tickets      tickets @relation(fields: [ticket_id], references: [ticket_id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@schema("supportticket")
+}
+
+model customers {
+  cust_id Int       @id @default(autoincrement())
+  name    String    @db.VarChar(30)
+  tickets tickets[]
+
+  @@schema("supportticket")
+}
+
+model status_history {
+  status_id      Int     @id @default(autoincrement())
+  currentstatus  String  @db.VarChar(10)
+  previousstatus String? @db.VarChar(10)
+  ticket_id      Int
+  updatedby      Int
+  tickets        tickets @relation(fields: [ticket_id], references: [ticket_id], onDelete: Cascade, onUpdate: NoAction)
+  users          users   @relation(fields: [updatedby], references: [user_id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@schema("supportticket")
+}
+
+model tickets {
+  ticket_id      Int              @id @default(autoincrement())
+  title          String           @db.VarChar(30)
+  ticket_desc    String?
+  priority       String?          @db.VarChar(10)
+  status         String?          @db.VarChar(10)
+  cust_id        Int
+  category_id    Int
+  created_at     DateTime?        @default(now()) @db.Timestamptz(6)
+  assignments    assignments[]
+  comments       comments[]
+  status_history status_history[]
+  categories     categories       @relation(fields: [category_id], references: [category_id], onDelete: Cascade, onUpdate: NoAction)
+  customers      customers        @relation(fields: [cust_id], references: [cust_id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@schema("supportticket")
+}
+
+model users {
+  user_id        Int              @id @default(autoincrement())
+  name           String           @db.VarChar(30)
+  assignments    assignments[]
+  status_history status_history[]
+
+  @@schema("supportticket")
+}
