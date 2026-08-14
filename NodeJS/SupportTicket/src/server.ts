@@ -1,5 +1,6 @@
 import express, { Response, Request, NextFunction } from "express";
-import * as ticketModule from "./ticketSupport.js";
+import * as ticketModule from "./prisma_ticketSupport";
+
 export const app = express();
 app.use(express.json());
 
@@ -28,11 +29,47 @@ app.post(
             const data = req.body;
             if (
                 data &&
-                "description" in data &&
+                "ticket_desc" in data &&
                 "title" in data &&
                 "priority" in data
             ) {
                 const result = await ticketModule.createTicket(data);
+                if (result === true) res.status(200).send("Successfully Added");
+                else res.status(result.status).send(result.send);
+            } else {
+                res.status(400).send("Bad Request");
+            }
+        } catch (err) {
+            next(err);
+        }
+    }
+);
+app.post(
+    "/customers",
+    async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const data = req.body;
+            if (data && "name" in data) {
+                const result = await ticketModule.createCustomer(data.name);
+                if (result) res.status(200).send("Successfully Added");
+                else res.status(500).send("Internal server error");
+            } else {
+                res.status(400).send("Bad Request");
+            }
+        } catch (err) {
+            next(err);
+        }
+    }
+);
+app.post(
+    "/categories",
+    async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const data = req.body;
+            if (data && "category" in data) {
+                const result = await ticketModule.createCategories(
+                    data.category
+                );
                 if (result) res.status(200).send("Successfully Added");
                 else res.status(500).send("Internal server error");
             } else {
@@ -53,15 +90,17 @@ app.patch(
                 !Number.isNaN(Number(req.params.id))
             ) {
                 if (data.status !== undefined) {
-                    await ticketModule.updateStatus(
+                    const result = await ticketModule.updateStatus(
                         Number(req.params.id),
                         data.status
                     );
-                    res.status(200).send("Successfully updated");
+                    if (result === true)
+                        res.status(200).send("Successfully updated");
+                    else res.status(result.status).send(result.send);
                 } else {
                 }
             } else {
-                res.status(500).send("Bad Request");
+                res.status(400).send("Bad Request");
             }
         } catch (err) {
             next(err);
@@ -82,12 +121,13 @@ app.patch(
                         Number(req.params.id),
                         data.assignee
                     );
-                    if (result) res.status(200).send("Successfully Assigned");
-                    else res.status(500).send("Internal server error");
+                    if (result === true)
+                        res.status(200).send("Successfully Assigned");
+                    else res.status(result.status).send(result.send);
                 } else {
                 }
             } else {
-                res.status(500).send("Bad Request");
+                res.status(400).send("Bad Request");
             }
         } catch (err) {
             next(err);
@@ -124,7 +164,7 @@ function errorHandler(
     res: Response,
     next: NextFunction
 ) {
-    res.status(500).send("Bad Request");
+    res.status(500).send(`${err}Bad Request`);
 }
 function onNotFound(req: Request, res: Response, next: NextFunction) {
     res.status(404).send("PAGE NOT FOUND");
