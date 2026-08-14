@@ -8,9 +8,48 @@ app.get(
     "/tickets{/:id}",
     async (req: Request, res: Response, next: NextFunction) => {
         try {
-            if (req.params.id === undefined) {
+            if (
+                req.params.id === undefined &&
+                Object.keys(req.query).length === 0
+            ) {
                 const result = await ticketModule.listTickets();
                 res.status(result.status).send(result.body);
+            } else if (Object.keys(req.query).length > 0) {
+                if (ticketModule.isValidQueryParams(req)) {
+                    const whereClause: {
+                        status?: string;
+                        assignee?: number;
+                        search?: string;
+                        priority?: string;
+                        title?: Object;
+                        assignments?: object;
+                    } = {};
+                    if (req.query.assignee)
+                        whereClause.assignments = {
+                            some: { user_id: Number(req.query.assignee) },
+                        };
+                    if (req.query.status)
+                        whereClause.status = String(req.query.status);
+                    // whereClause.assignee = String(req.query.assignee);
+                    if (req.query.priority)
+                        whereClause.priority = String(req.query.priority);
+                    if (req.query.search)
+                        whereClause.title = {
+                            contains: String(req.query.search),
+                            mode: "insensitive",
+                        };
+                    const result = await ticketModule.getTicket(
+                        Number(req.query.page),
+                        Number(req.query.pageSize),
+                        String(req.query.sortField),
+                        String(req.query.sortdirection),
+                        whereClause
+                    );
+                    console.log(result);
+                    res.status(200).send(result);
+                } else {
+                    res.status(400).send("BAD REQUEST");
+                }
             } else {
                 const result = await ticketModule.viewTicket(
                     Number(req.params.id)

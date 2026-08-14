@@ -1,7 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { send, title } from "node:process";
 import { prisma } from "./lib/prisma";
-
+import { type Request } from "express";
 
 export async function readFromDB(): Promise<Ticket[] | undefined | false> {
     try {
@@ -106,9 +106,9 @@ export async function viewTicket(id: number) {
 }
 export async function assign(id: number, assigneeID: number) {
     try {
-        const res = await prisma.assignments.update({
-            where: { assignment_id: id },
+        const res = await prisma.assignments.create({
             data: {
+                ticket_id: id,
                 user_id: assigneeID,
             },
         });
@@ -149,6 +149,58 @@ export async function deleteTask(id: number) {
         return { status: 500, send: "Failed to delete task" };
     }
 }
+export async function getTicket(
+    page: number,
+    pageSize: number,
+    sortField: string,
+    sortdirection: string,
+    whereClause: {
+        status?: string;
+        assignee?: number;
+        search?: string;
+        priority?: string;
+        title?: Object;
+        assignments?: object;
+    }
+) {
+    let newPage = Number.isNaN(page) ? 1 : page;
+    let newPageSize = Number.isNaN(pageSize) ? 10 : pageSize;
+    let orderBy: Record<string, string> = {};
+    const fields = [
+        "cust_id",
+        "category_id",
+        "title",
+        "ticket_desc",
+        "ticket_id",
+    ];
+    fields.includes(sortField.toLowerCase())
+        ? (orderBy[sortField.toLowerCase()] =
+              sortdirection.toLowerCase() !== "asc" ? "desc" : "asc")
+        : (orderBy["ticket_id"] =
+              sortdirection.toLowerCase() !== "asc" ? "desc" : "asc");
+    const tickets = await prisma.tickets.findMany({
+        skip: newPageSize * (newPage - 1),
+        take: newPageSize,
+        where: whereClause,
+        orderBy,
+        include: { assignments: true },
+    });
+    const totalItems = await prisma.tickets.count({
+        where: whereClause,
+    });
+    return {
+        data: tickets,
+        metadats: {
+            page: newPage,
+            pageSize: newPageSize,
+            totalItems,
+            totalPages: Math.ceil(totalItems / newPageSize),
+            orderBy: Object.keys(orderBy)[0],
+            sortDirection:
+                sortdirection.toLowerCase() !== "asc" ? "desc" : "asc",
+        },
+    };
+}
 type TicketInput = Omit<Ticket, "ticket_id" | "status" | "created_at">;
 export type Ticket = {
     ticket_id: number;
@@ -160,3 +212,21 @@ export type Ticket = {
     cust_id: number;
     created_at: Date | null;
 };
+function isValidStatus(status: string) {
+    if (["open", "pending", "completed"].includes(status.toLowerCase()))
+        return true;
+    return false;
+}
+function isValidPriority(priority: string) {
+    if (["high", "low", "medium"].includes(priority.toLowerCase())) return true;
+    return false;
+}
+
+export function isValidQueryParams(req: Request) {
+    let flag = true;
+    if (req.query.status !== undefined)
+        flag = isValidStatus(String(req.query.status));
+    if (req.query.priority !== undefined)
+        flag = isValidPriority(String(req.query.priority));
+    return flag;
+}
