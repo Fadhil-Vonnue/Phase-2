@@ -1,27 +1,41 @@
+// {
+//     "compilerOptions": {
+//         "strict": true,
+//         // "strictBindCallApply": true,
+//         // "strictFunctionTypes": true,
+//         // "strictNullChecks": true,
+//         // "noImplicitAny": true,
+//         // "noUncheckedIndexedAccess": true,
+//         // "moduleResolution": "bundler",
+//         "experimentalDecorators": true,
+//         "target": "ES2022",
+//         "module": "ES2022",
+//         "outDir": "dist",
+//         "rootDir": "src",
+//         "types": ["node", "jest"],
+//         // "paths": {
+//         //     "@pages/*": ["./src/js/pages/*"],
+//         //     "@components/*": ["./src/js/components/*"],
+//         //     "@utils": ["./src/js/utils.js"]
+//         // },
+//         "declaration": true
+//         // "allowJs": true,
+//         // "checkJs": true
+//     }
+
+//     // "include": ["./src/types/test_library", "**/*.ts", "./lib/**.ts"]
+// }
 {
     "compilerOptions": {
         "strict": true,
-        // "strictBindCallApply": true,
-        // "strictFunctionTypes": true,
-        // "strictNullChecks": true,
-        // "noImplicitAny": true,
-        // "noUncheckedIndexedAccess": true,
-        // "moduleResolution": "bundler",
-        "experimentalDecorators": true,
         "target": "ES2022",
-        "module": "ES2022",
+        "module": "nodenext",
+        "moduleResolution": "nodenext",
+        "isolatedModules": true,
         "outDir": "dist",
         "rootDir": "src",
+        "experimentalDecorators": true,
         "types": ["node", "jest"],
-        // "paths": {
-        //     "@pages/*": ["./src/js/pages/*"],
-        //     "@components/*": ["./src/js/components/*"],
-        //     "@utils": ["./src/js/utils.js"]
-        // },
-        "declaration": true
-        // "allowJs": true,
-        // "checkJs": true
+        "esModuleInterop": true
     }
-
-    // "include": ["./src/types/test_library", "**/*.ts", "./lib/**.ts"]
 }

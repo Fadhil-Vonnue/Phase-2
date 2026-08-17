@@ -1,5 +1,5 @@
 import express, { Response, Request, NextFunction } from "express";
-import * as ticketModule from "./prisma_ticketSupport";
+import * as ticketModule from "./prisma_ticketSupport.js";
 
 export const app = express();
 app.use(express.json());
@@ -73,7 +73,7 @@ app.post(
                 "priority" in data
             ) {
                 const result = await ticketModule.createTicket(data);
-                if (result === true) res.status(200).send("Successfully Added");
+                if (result.bool === true) res.status(200).send(result.send);
                 else res.status(result.status).send(result.send);
             } else {
                 res.status(400).send("Bad Request");
@@ -133,9 +133,8 @@ app.patch(
                         Number(req.params.id),
                         data.status
                     );
-                    if (result === true)
-                        res.status(200).send("Successfully updated");
-                    else res.status(result.status).send(result.send);
+                    if (result.bool === true) res.status(200).send(result.send);
+                    else res.status(500).send(result.send);
                 } else {
                 }
             } else {
@@ -160,9 +159,9 @@ app.patch(
                         Number(req.params.id),
                         data.assignee
                     );
-                    if (result === true)
+                    if (result.bool === true)
                         res.status(200).send("Successfully Assigned");
-                    else res.status(result.status).send(result.send);
+                    else res.status(result.status).send(result.res);
                 } else {
                 }
             } else {
