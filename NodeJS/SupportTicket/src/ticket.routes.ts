@@ -1,0 +1,11 @@
+import { Router } from "express";
+import { authenticate } from "./middleware/auth.js";
+import * as controller from "./ticket.repository.js";
+export const ticketRouter = Router();
+ticketRouter.use(authenticate);
+ticketRouter.get("/", controller.getTicketsHandler);
+ticketRouter.get("/:id", controller.getTicketsHandler);
+ticketRouter.post("/", controller.postTicketHandler);
+ticketRouter.patch("/status/:id", controller.updateTIcketStatusHandler);
+ticketRouter.patch("/assign/:id", controller.updateAssigneeHandler);
+ticketRouter.delete("/:id", controller.deleteTicketHandler);

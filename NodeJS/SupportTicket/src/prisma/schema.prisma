@@ -36,8 +36,10 @@ model comments {
 }
 
 model customers {
-  cust_id Int       @id @default(autoincrement())
-  name    String    @db.VarChar(30)
+  cust_id        Int              @id @default(autoincrement())
+  name           String    @db.VarChar(30)
+  email          String    @unique @db.VarChar(30) 
+  password       String
   tickets tickets[]
 
   @@schema("supportticket")
@@ -76,6 +78,9 @@ model tickets {
 model users {
   user_id        Int              @id @default(autoincrement())
   name           String           @db.VarChar(30)
+  email          String           @unique @db.VarChar(30)
+  password       String
+  role           String
   assignments    assignments[]
   status_history status_history[]
 
