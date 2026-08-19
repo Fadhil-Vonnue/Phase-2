@@ -47,10 +47,10 @@ describe("RUN TESTS", () => {
     });
     test("TEST if update ticket status works", async () => {
         const res = await ticketModule.updateStatus(tID, "completed");
-        if (res.send) expect(res.send.status).toBe("completed");
+        if (res.bool) expect(res.send.status).toBe("completed");
     });
     test("TEST if assign ticket assignee works", async () => {
         const res = await ticketModule.assign(tID, 2);
-        if (res.res) expect(res.res.user_id).toBe(2);
+        if (res.bool) expect(res.res.user_id).toBe(2);
     });
 });

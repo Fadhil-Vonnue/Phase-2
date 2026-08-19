@@ -1,8 +1,9 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { send, title } from "node:process";
-import { prisma } from "./lib/prisma";
+import { prisma } from "./lib/prisma.js";
 import { type Request } from "express";
-
+import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
 export async function readFromDB(): Promise<Ticket[] | undefined | false> {
     try {
         const res = await prisma.tickets.findMany();
@@ -25,7 +26,16 @@ export async function addToDB(data: TicketInput) {
                 category_id: data.category_id,
             },
         });
-        console.log(res);
+        let newdata = {
+            ticket_id: res.ticket_id,
+            title: data.title,
+            ticket_desc: data.ticket_desc,
+            priority: data.priority,
+            status: "pending",
+            cust_id: data.cust_id,
+            category_id: data.category_id,
+        };
+        return newdata;
     } catch (err) {
         throw new Error("Failed to Create Ticket BRO");
     }
@@ -39,22 +49,36 @@ export async function createTicket(ticket: TicketInput) {
             category_id: ticket.category_id,
             cust_id: ticket.cust_id,
         };
-        await addToDB(data);
-        return true;
+        const res = await addToDB(data);
+        return { bool: true, status: 200, send: res };
     } catch (err) {
         if (err instanceof Error) return { status: 500, send: err.message };
         else return { status: 500, send: "INTERNAL SERVER ERROR" };
     }
 }
-export async function createCustomer(name: string) {
+export async function createCustomer(datas: {
+    name: string;
+    email: string;
+    password: string;
+}) {
     try {
         const res = await prisma.customers.create({
             data: {
-                name,
+                name: datas.name,
+                email: datas.email,
+                password: datas.password,
             },
         });
-        console.log(res);
-        return true;
+        const token = await generateJWT({
+            id: res.cust_id,
+            name: res.name,
+            email: res.email,
+            role: "customer",
+        });
+        return {
+            status: 200,
+            send: { token, message: "Addes Successfully" },
+        };
     } catch (err) {
         console.error(err);
         return { status: 500, send: "Failed to Create Customer" };
@@ -67,8 +91,28 @@ export async function createCategories(category: string) {
                 category,
             },
         });
-        console.log(res);
-        return true;
+        return { status: 200, send: "SUCCESSFULLY ADDED" };
+    } catch (err) {
+        console.error(err);
+        return { status: 500, send: err };
+    }
+}
+export async function createUser(input: {
+    name: string;
+    password: string;
+    email: string;
+    role: string;
+}) {
+    try {
+        const res = await prisma.users.create({
+            data: {
+                name: input.name,
+                email: input.email,
+                password: input.password,
+                role: input.role,
+            },
+        });
+        return { status: 200, send: "SUCCESSFULLY ADDED" };
     } catch (err) {
         console.error(err);
         return { status: 500, send: err };
@@ -112,11 +156,10 @@ export async function assign(id: number, assigneeID: number) {
                 user_id: assigneeID,
             },
         });
-        console.log(res);
-        return true;
+        return { bool: true, res, status: 200 };
     } catch (err) {
         console.error(err);
-        return { status: 500, send: "Failed to Assign Ticket" };
+        return { status: 500, res: "Failed to Assign Ticket" };
     }
 }
 export async function updateStatus(
@@ -130,8 +173,7 @@ export async function updateStatus(
                 status,
             },
         });
-        console.log(res);
-        return true;
+        return { bool: true, send: res };
     } catch (err) {
         console.error(err);
         return { status: 500, send: "Failed to Update status" };
@@ -142,7 +184,6 @@ export async function deleteTask(id: number) {
         const res = await prisma.tickets.delete({
             where: { ticket_id: id },
         });
-        console.log(res);
         return { status: 200, send: res };
     } catch (err) {
         console.error(err);
@@ -229,4 +270,97 @@ export function isValidQueryParams(req: Request) {
     if (req.query.priority !== undefined)
         flag = isValidPriority(String(req.query.priority));
     return flag;
+}
+
+export function isValidUser(input: {
+    name: string;
+    password: string;
+    email: string;
+    role: string;
+}) {
+    let flag = true;
+    if (input.name === undefined || input.name.length < 2) flag = false;
+    if (
+        input.email === undefined ||
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.email)
+    )
+        flag = false;
+    if (input.password === undefined || input.password.length < 7) flag = false;
+    if (input.role === undefined || input.role === "") flag = false;
+    return flag;
+}
+
+export async function validateUser(data: {
+    email: string;
+    password: string;
+    role: string;
+}) {
+    try {
+        let res;
+        let id, name, email, role;
+        role = data.role;
+        if (data.role === "user") {
+            res = await prisma.users.findUnique({
+                where: { email: data.email },
+            });
+            id = res?.user_id;
+            name = res?.name;
+            email = res?.email;
+        } else {
+            res = await prisma.customers.findUnique({
+                where: { email: data.email },
+            });
+            id = res?.cust_id;
+            name = res?.name;
+            email = res?.email;
+        }
+        if (res === null) return { status: 403, send: "Account doesnt exist" };
+        const match = await bcrypt.compare(data.password, res.password);
+        console.log(match, res.password, data.password);
+        if (match && id && name && email && role) {
+            const token = await generateJWT({ id, name, email, role });
+            return {
+                status: 200,
+                send: { message: "Login successful", token },
+            };
+        } else {
+            return { status: 403, send: "Password doesnt match" };
+        }
+    } catch (err) {
+        return { status: 500, send: err };
+    }
+}
+
+export async function generateJWT(user: {
+    id: number;
+    name: string;
+    email: string;
+    role: string;
+}) {
+    const JWT_SECRET = process.env.JWT_SECRET || "secret";
+    const JWT_EXPIRY = process.env.JWT_EXPIRY || "1h";
+    const token = jwt.sign(user, JWT_SECRET, {
+        expiresIn: JWT_EXPIRY as any,
+    });
+    return token;
+}
+
+export async function findUserByID(role: string, id: number) {
+    let res;
+    let newid;
+    if (role === "user") {
+        res = await prisma.users.findUnique({
+            where: { user_id: id },
+        });
+        newid = res?.user_id;
+    } else {
+        res = await prisma.customers.findUnique({
+            where: { cust_id: id },
+        });
+        newid = res?.cust_id;
+    }
+    if (res === null) return res;
+    else {
+        return { ...res, id: newid };
+    }
 }
