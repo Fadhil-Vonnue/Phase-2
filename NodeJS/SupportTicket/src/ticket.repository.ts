@@ -1,20 +1,27 @@
 import express, { Response, Request, NextFunction } from "express";
 import * as ticketModule from "./prisma_ticketSupport.js";
+import { AuthenticatedUser } from "./types.js";
+export async function canView(user: AuthenticatedUser) {
+    const result = await ticketModule.findUserByID(user.role, user.id);
+    if (result === null || result === undefined) return false;
+    else return true;
+}
 export async function getTicketsHandler(
     req: Request,
     res: Response,
     next: NextFunction
 ) {
     try {
-        if (
-            req.params.id === undefined &&
-            Object.keys(req.query).length === 0
-        ) {
-            const result = await ticketModule.listTickets();
+        if (req.params.id !== undefined) {
+            const result = await ticketModule.viewTicket(
+                req.user as AuthenticatedUser,
+                Number(req.params.id)
+            );
             res.status(result.status).send(result.body);
-        } else if (Object.keys(req.query).length > 0) {
+        } else {
             if (ticketModule.isValidQueryParams(req)) {
                 const whereClause: {
+                    cust_id?: number;
                     status?: string;
                     assignee?: number;
                     search?: string;
@@ -22,9 +29,15 @@ export async function getTicketsHandler(
                     title?: Object;
                     assignments?: object;
                 } = {};
+                if (req.user?.role === "CUSTOMER")
+                    whereClause.cust_id = Number(req.user.id);
                 if (req.query.assignee)
                     whereClause.assignments = {
                         some: { user_id: Number(req.query.assignee) },
+                    };
+                if (req.user?.role === "AGENT")
+                    whereClause.assignments = {
+                        some: { user_id: Number(req.user.id) },
                     };
                 if (req.query.status)
                     whereClause.status = String(req.query.status);
@@ -48,9 +61,6 @@ export async function getTicketsHandler(
             } else {
                 res.status(400).send("BAD REQUEST");
             }
-        } else {
-            const result = await ticketModule.viewTicket(Number(req.params.id));
-            res.status(result.status).send(result.body);
         }
     } catch (err) {
         next(err);
@@ -79,7 +89,7 @@ export async function postTicketHandler(
         next(err);
     }
 }
-export async function updateTIcketStatusHandler(
+export async function updateTicketStatusHandler(
     req: Request,
     res: Response,
     next: NextFunction
@@ -92,11 +102,12 @@ export async function updateTIcketStatusHandler(
         ) {
             if (data.status !== undefined) {
                 const result = await ticketModule.updateStatus(
+                    req.user as AuthenticatedUser,
                     Number(req.params.id),
                     data.status
                 );
                 if (result.bool === true) res.status(200).send(result.send);
-                else res.status(500).send(result.send);
+                else res.status(403).send(result.send);
             } else {
             }
         } else {
@@ -119,11 +130,12 @@ export async function updateAssigneeHandler(
         ) {
             if (data.assignee !== undefined) {
                 const result = await ticketModule.assign(
+                    req.user as AuthenticatedUser,
                     Number(req.params.id),
                     data.assignee
                 );
                 if (result.bool === true)
-                    res.status(200).send("Successfully Assigned");
+                    res.status(result.status).send(result.res);
                 else res.status(result.status).send(result.res);
             } else {
             }
@@ -140,15 +152,19 @@ export async function deleteTicketHandler(
     next: NextFunction
 ) {
     try {
-        if (
-            req.params.id !== undefined &&
-            !Number.isNaN(Number(req.params.id))
-        ) {
-            const result = await ticketModule.deleteTask(Number(req.params.id));
-            res.status(result.status).send(result.send);
-        } else {
-            res.status(500).send("Bad Request");
-        }
+        if (req.user?.role === "ADMIN") {
+            if (
+                req.params.id !== undefined &&
+                !Number.isNaN(Number(req.params.id))
+            ) {
+                const result = await ticketModule.deleteTask(
+                    Number(req.params.id)
+                );
+                res.status(result.status).send(result.send);
+            } else {
+                res.status(500).send("Bad Request");
+            }
+        } else res.status(403).send("Forbidden");
     } catch (err) {
         next(err);
     }

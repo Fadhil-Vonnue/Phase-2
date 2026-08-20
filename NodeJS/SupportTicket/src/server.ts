@@ -55,6 +55,7 @@ function errorHandler(
     res.status(500).send(`${err}Bad Request`);
 }
 function onNotFound(req: Request, res: Response, next: NextFunction) {
+    console.log(req.params, req.path, req.originalUrl);
     res.status(404).send("PAGE NOT FOUND");
 }
 

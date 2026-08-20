@@ -7,15 +7,17 @@ export async function createUserHandler(
     next: NextFunction
 ) {
     try {
-        const data = req.body;
-        if (ticketModule.isValidUser(data)) {
-            const hash = await bcrypt.hash(data.password, 10);
-            data.password = hash;
-            const result = await ticketModule.createUser(data);
-            res.status(result.status).send(result.send);
-        } else {
-            res.status(400).send("Bad Request");
-        }
+        if (req.user!.role === "ADMIN") {
+            const data = req.body;
+            if (ticketModule.isValidUser(data)) {
+                const hash = await bcrypt.hash(data.password, 10);
+                data.password = hash;
+                const result = await ticketModule.createUser(data);
+                res.status(result.status).send(result.send);
+            } else {
+                res.status(400).send("Bad Request");
+            }
+        } else res.status(403).send("Forbidden: Not an admin");
     } catch (err) {
         next(err);
     }
