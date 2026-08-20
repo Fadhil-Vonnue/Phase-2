@@ -4,6 +4,7 @@ import { prisma } from "./lib/prisma.js";
 import { type Request } from "express";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
+import { AuthenticatedUser } from "./types.js";
 export async function readFromDB(): Promise<Ticket[] | undefined | false> {
     try {
         const res = await prisma.tickets.findMany();
@@ -131,44 +132,106 @@ export async function listTickets() {
         return { status: 500, send: "Internal server error" };
     }
 }
-export async function viewTicket(id: number) {
+// export async function viewTicket(user: AuthenticatedUser, id: number) {
+//     try {
+//         const dataArr = await readFromDB();
+//         if (dataArr !== undefined && dataArr) {
+//             const data = dataArr.filter((el) => el.ticket_id === id)[0];
+//             if (data) return { status: 200, body: data };
+//             else return { status: 204, body: [] };
+//         } else if (dataArr === undefined) {
+//             return { status: 204, body: [] };
+//         } else {
+//             return { status: 500, send: "Internal server error" };
+//         }
+//     } catch (err) {
+//         console.error(err);
+//         return { status: 500, send: "Failed to View Ticket" };
+//     }
+// }
+export async function viewTicket(user: AuthenticatedUser, id: number) {
     try {
-        const dataArr = await readFromDB();
-        if (dataArr !== undefined && dataArr) {
-            const data = dataArr.filter((el) => el.ticket_id === id)[0];
-            if (data) return { status: 200, body: data };
-            else return { status: 204, body: [] };
-        } else if (dataArr === undefined) {
-            return { status: 204, body: [] };
-        } else {
-            return { status: 500, send: "Internal server error" };
-        }
+        const whereClause: {
+            cust_id?: number;
+            assignments?: object;
+            ticket_id: number;
+        } = {
+            ticket_id: id,
+        };
+        if (user?.role === "CUSTOMER") whereClause.cust_id = Number(user.id);
+        if (user?.role === "AGENT")
+            whereClause.assignments = {
+                some: { user_id: Number(user.id) },
+            };
+        const tickets = await prisma.tickets.findUnique({
+            where: whereClause,
+            include: { assignments: true },
+        });
+        if (tickets)
+            return {
+                status: 200,
+                body: {
+                    ticket_id: tickets.ticket_id,
+                    title: tickets.title,
+                    ticket_desc: tickets.ticket_desc,
+                    priority: tickets.priority,
+                    status: tickets.status,
+                    cust_id: tickets.cust_id,
+                    category_id: tickets.category_id,
+                    created_at: tickets.created_at,
+                },
+            };
+        else return { status: 403, body: [] };
     } catch (err) {
         console.error(err);
         return { status: 500, send: "Failed to View Ticket" };
     }
 }
-export async function assign(id: number, assigneeID: number) {
+export async function assign(
+    user: AuthenticatedUser,
+    id: number,
+    assigneeID: number
+) {
     try {
-        const res = await prisma.assignments.create({
-            data: {
-                ticket_id: id,
-                user_id: assigneeID,
-            },
-        });
-        return { bool: true, res, status: 200 };
+        if (user.role === "ADMIN") {
+            const res = await prisma.assignments.create({
+                data: {
+                    ticket_id: id,
+                    user_id: assigneeID,
+                },
+            });
+            return { bool: true, res, status: 200 };
+        } else
+            return {
+                bool: true,
+                res: "Forbidden",
+                status: 403,
+            };
     } catch (err) {
         console.error(err);
         return { status: 500, res: "Failed to Assign Ticket" };
     }
 }
 export async function updateStatus(
+    user: AuthenticatedUser,
     id: number,
     status: "pending" | "completed"
 ) {
     try {
+        const whereClause: {
+            cust_id?: number;
+            assignments?: object;
+            ticket_id: number;
+        } = {
+            ticket_id: id,
+        };
+        if (user?.role === "CUSTOMER") whereClause.cust_id = Number(user.id);
+        if (user?.role === "AGENT")
+            whereClause.assignments = {
+                some: { user_id: Number(user.id) },
+            };
         const res = await prisma.tickets.update({
-            where: { ticket_id: id },
+            where: whereClause,
             data: {
                 status,
             },
@@ -299,7 +362,7 @@ export async function validateUser(data: {
         let res;
         let id, name, email, role;
         role = data.role;
-        if (data.role === "user") {
+        if (data.role === "AGENT" || data.role === "ADMIN") {
             res = await prisma.users.findUnique({
                 where: { email: data.email },
             });
@@ -348,18 +411,21 @@ export async function generateJWT(user: {
 export async function findUserByID(role: string, id: number) {
     let res;
     let newid;
-    if (role === "user") {
+    console.log("INDIS", role);
+    if (role === "AGENT" || role === "ADMIN") {
         res = await prisma.users.findUnique({
             where: { user_id: id },
         });
         newid = res?.user_id;
-    } else {
+    } else if (role === "CUSTOMER") {
+        console.log("CHECK CUSTOMER");
         res = await prisma.customers.findUnique({
             where: { cust_id: id },
         });
         newid = res?.cust_id;
     }
-    if (res === null) return res;
+    console.log("OUT OF CUSTOMS", res);
+    if (res === null || res === undefined) return res;
     else {
         return { ...res, id: newid };
     }

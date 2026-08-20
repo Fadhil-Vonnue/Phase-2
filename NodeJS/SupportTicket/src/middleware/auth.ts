@@ -36,7 +36,7 @@ export async function authenticate(
             role: string;
         };
         const result = await findUserByID(decoded.role, Number(decoded.id));
-        if (result === null) {
+        if (result === null || result === undefined) {
             return res.status(401).json({ message: "Invalid user" });
         }
         const authUser = {
@@ -45,6 +45,7 @@ export async function authenticate(
             role: decoded.role,
         };
         req.user = authUser as AuthenticatedUser;
+        console.log("JEJEJEJEJJE");
         next();
     } catch (error) {
         if (error instanceof jwt.TokenExpiredError) {

@@ -1,13 +1,18 @@
 import { prisma } from "./lib/prisma.js";
-
+import bcrypt from "bcrypt";
 async function main() {
+    const password = await bcrypt.hash("defaulpass", 10);
     const allUsers = await prisma.tickets.findMany();
     console.log("All users:", JSON.stringify(allUsers, null, 2));
     await prisma.categories.createMany({
         data: [{ category: "TECHNICAL" }, { category: "GENERAL" }],
     });
     await prisma.customers.createMany({
-        data: [{ name: "Max" }, { name: "Josh" }, { name: "John" }],
+        data: [
+            { name: "Max", email: "max@gmail,com", password },
+            { name: "Josh", email: "josh@gmail.com", password },
+            { name: "John", email: "john@gmail.com", password },
+        ],
     });
     await prisma.tickets.createMany({
         data: [
@@ -94,7 +99,26 @@ async function main() {
         ],
     });
     await prisma.users.createMany({
-        data: [{ name: "user-1" }, { name: "user-2" }, { name: "user-3" }],
+        data: [
+            {
+                name: "user-1",
+                email: "user1@gmail.com",
+                password,
+                role: "AGENT",
+            },
+            {
+                name: "user-2",
+                email: "user2@gmail.com",
+                password,
+                role: "AGENT",
+            },
+            {
+                name: "admin-1",
+                email: "admin1@gmail.com",
+                password,
+                role: "ADMIN",
+            },
+        ],
     });
     await prisma.comments.createMany({
         data: [
@@ -112,6 +136,10 @@ async function main() {
         data: [
             { ticket_id: 1, user_id: 2 },
             { ticket_id: 2, user_id: 1 },
+            { ticket_id: 3, user_id: 2 },
+            { ticket_id: 4, user_id: 2 },
+            { ticket_id: 5, user_id: 2 },
+            { ticket_id: 6, user_id: 1 },
         ],
     });
     await prisma.status_history.createMany({
