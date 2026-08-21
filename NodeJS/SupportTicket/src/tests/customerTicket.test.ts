@@ -6,13 +6,15 @@ const app = "http://localhost:8080";
 describe("Test Ticket api", () => {
     let ticket_id: number;
     let token: string;
-    beforeEach(async () => {
+    beforeAll(async () => {
         const result = await request(app).post("/login").send({
             email: "josh@gmail.com",
             password: "defaulpass",
             role: "CUSTOMER",
         });
         token = result.body.token;
+    });
+    beforeEach(async () => {
         const data = {
             title: "New BUG",
             ticket_desc: "NEW API ",
@@ -63,7 +65,6 @@ describe("Test Ticket api", () => {
             .get("/tickets/1")
             .set("Authorization", `Bearer ${token}`);
         expect(response.status).toEqual(403);
-
     });
     test("should return response status 200 on POST /tickets without body", async () => {
         const response = await request(app)

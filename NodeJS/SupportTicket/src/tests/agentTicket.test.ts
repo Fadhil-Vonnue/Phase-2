@@ -6,19 +6,22 @@ const app = "http://localhost:8080";
 describe("Test Ticket api", () => {
     let ticket_id: number;
     let token: string;
-    beforeEach(async () => {
-        const firstresult = await request(app).post("/login").send({
-            email: "admin1@gmail.com",
-            password: "defaulpass",
-            role: "ADMIN",
-        });
-        let adminToken = firstresult.body.token;
+    beforeAll(async () => {
         const result = await request(app).post("/login").send({
             email: "user2@gmail.com",
             password: "defaulpass",
             role: "AGENT",
         });
         token = result.body.token;
+    });
+    beforeEach(async () => {
+        // const firstresult = await request(app).post("/login").send({
+        //     email: "admin1@gmail.com",
+        //     password: "defaulpass",
+        //     role: "ADMIN",
+        // });
+        // let adminToken = firstresult.body.token;
+
         const data = {
             title: "New BUG",
             ticket_desc: "NEW API ",
@@ -31,14 +34,14 @@ describe("Test Ticket api", () => {
             .set("Authorization", `Bearer ${token}`)
             .send(data);
         ticket_id = response.body.ticket_id;
-        const data1 = {
-            ticket_id,
-            user_id: 2,
-        };
-        const response2 = await request(app)
-            .post("/user/register")
-            .set("Authorization", `Bearer ${token}`)
-            .send(data);
+        // const data1 = {
+        //     ticket_id,
+        //     user_id: 2,
+        // };
+        // const response2 = await request(app)
+        //     .post("/user/register")
+        //     .set("Authorization", `Bearer ${token}`)
+        //     .send(data);
     });
     const data = {
         title: "New BUG",

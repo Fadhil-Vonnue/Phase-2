@@ -6,13 +6,15 @@ const app = "http://localhost:8080";
 describe("Test Ticket api", () => {
     let ticket_id: number;
     let token: string;
-    beforeEach(async () => {
+    beforeAll(async () => {
         const result = await request(app).post("/login").send({
             email: "admin1@gmail.com",
             password: "defaulpass",
             role: "ADMIN",
         });
         token = result.body.token;
+    });
+    beforeEach(async () => {
         const data = {
             title: "New BUG",
             ticket_desc: "NEW API ",

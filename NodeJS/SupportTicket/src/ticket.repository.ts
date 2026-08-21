@@ -6,13 +6,17 @@ export async function canView(user: AuthenticatedUser) {
     if (result === null || result === undefined) return false;
     else return true;
 }
+
 export async function getTicketsHandler(
     req: Request,
     res: Response,
     next: NextFunction
 ) {
     try {
+        console.log(req.sanitizedQuery, req);
         if (req.params.id !== undefined) {
+            if (Number.isNaN(Number(req.params.id)))
+                return res.status(400).send("BAD REQUEST DAA");
             const result = await ticketModule.viewTicket(
                 req.user as AuthenticatedUser,
                 Number(req.params.id)
@@ -31,29 +35,29 @@ export async function getTicketsHandler(
                 } = {};
                 if (req.user?.role === "CUSTOMER")
                     whereClause.cust_id = Number(req.user.id);
-                if (req.query.assignee)
+                if (req.sanitizedQuery.assignee)
                     whereClause.assignments = {
-                        some: { user_id: Number(req.query.assignee) },
+                        some: { user_id: Number(req.sanitizedQuery.assignee) },
                     };
                 if (req.user?.role === "AGENT")
                     whereClause.assignments = {
                         some: { user_id: Number(req.user.id) },
                     };
-                if (req.query.status)
-                    whereClause.status = String(req.query.status);
-                // whereClause.assignee = String(req.query.assignee);
-                if (req.query.priority)
-                    whereClause.priority = String(req.query.priority);
-                if (req.query.search)
+                if (req.sanitizedQuery.status)
+                    whereClause.status = String(req.sanitizedQuery.status);
+                // whereClause.assignee = String(req.sanitizedQuery.assignee);
+                if (req.sanitizedQuery.priority)
+                    whereClause.priority = String(req.sanitizedQuery.priority);
+                if (req.sanitizedQuery.search)
                     whereClause.title = {
-                        contains: String(req.query.search),
+                        contains: String(req.sanitizedQuery.search),
                         mode: "insensitive",
                     };
                 const result = await ticketModule.getTicket(
-                    Number(req.query.page),
-                    Number(req.query.pageSize),
-                    String(req.query.sortField),
-                    String(req.query.sortdirection),
+                    Number(req.sanitizedQuery.page),
+                    Number(req.sanitizedQuery.pageSize),
+                    String(req.sanitizedQuery.sortField),
+                    String(req.sanitizedQuery.sortdirection),
                     whereClause
                 );
                 console.log(result);
@@ -96,10 +100,9 @@ export async function updateTicketStatusHandler(
 ) {
     try {
         const data = req.body;
-        if (
-            req.params.id !== undefined &&
-            !Number.isNaN(Number(req.params.id))
-        ) {
+        if (req.params.id !== undefined) {
+            if (Number.isNaN(Number(req.params.id)))
+                res.status(400).send("BAD REQUEST");
             if (data.status !== undefined) {
                 const result = await ticketModule.updateStatus(
                     req.user as AuthenticatedUser,
@@ -124,10 +127,9 @@ export async function updateAssigneeHandler(
 ) {
     try {
         const data = req.body;
-        if (
-            req.params.id !== undefined &&
-            !Number.isNaN(Number(req.params.id))
-        ) {
+        if (req.params.id !== undefined) {
+            if (Number.isNaN(Number(req.params.id)))
+                return res.status(400).send("BAD REQUEST");
             if (data.assignee !== undefined) {
                 const result = await ticketModule.assign(
                     req.user as AuthenticatedUser,
@@ -153,10 +155,9 @@ export async function deleteTicketHandler(
 ) {
     try {
         if (req.user?.role === "ADMIN") {
-            if (
-                req.params.id !== undefined &&
-                !Number.isNaN(Number(req.params.id))
-            ) {
+            if (req.params.id !== undefined) {
+                if (Number.isNaN(Number(req.params.id)))
+                    return res.status(400).send("BAD REQUEST");
                 const result = await ticketModule.deleteTask(
                     Number(req.params.id)
                 );
