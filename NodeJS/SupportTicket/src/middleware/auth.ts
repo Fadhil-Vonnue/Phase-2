@@ -45,7 +45,6 @@ export async function authenticate(
             role: decoded.role,
         };
         req.user = authUser as AuthenticatedUser;
-        console.log("JEJEJEJEJJE");
         next();
     } catch (error) {
         if (error instanceof jwt.TokenExpiredError) {

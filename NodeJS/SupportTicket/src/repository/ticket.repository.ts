@@ -1,6 +1,7 @@
 import express, { Response, Request, NextFunction } from "express";
-import * as ticketModule from "./prisma_ticketSupport.js";
-import { AuthenticatedUser } from "./types.js";
+import * as ticketModule from "../prisma_ticketSupport.js";
+import { AuthenticatedUser } from "../types.js";
+import { logger } from "../server.js";
 export async function canView(user: AuthenticatedUser) {
     const result = await ticketModule.findUserByID(user.role, user.id);
     if (result === null || result === undefined) return false;
@@ -60,10 +61,19 @@ export async function getTicketsHandler(
                     String(req.sanitizedQuery.sortdirection),
                     whereClause
                 );
-                console.log(result);
+                logger.info("tickets fetched successfully", {
+                    requestID: req.id,
+                    statusCode: 200,
+                    userID: req.user?.id,
+                });
                 res.status(200).send(result);
             } else {
                 res.status(400).send("BAD REQUEST");
+                logger.warn("BAD REQUEST", {
+                    requestID: req.id,
+                    statusCode: 400,
+                    userID: req.user?.id,
+                });
             }
         }
     } catch (err) {
@@ -84,8 +94,22 @@ export async function postTicketHandler(
             "priority" in data
         ) {
             const result = await ticketModule.createTicket(data);
-            if (result.bool === true) res.status(200).send(result.send);
-            else res.status(result.status).send(result.send);
+            if (result.bool === true) {
+                logger.info("ticket created successfully", {
+                    requestID: req.id,
+                    statusCode: 200,
+                    userID: req.user?.id,
+                });
+                res.status(200).send(result.send);
+            } else {
+                if (typeof result.send === "string")
+                    logger.warn(result.send, {
+                        requestID: req.id,
+                        statusCode: result.status,
+                        userID: req.user?.id,
+                    });
+                res.status(result.status).send(result.send);
+            }
         } else {
             res.status(400).send("Bad Request");
         }
@@ -109,11 +133,33 @@ export async function updateTicketStatusHandler(
                     Number(req.params.id),
                     data.status
                 );
-                if (result.bool === true) res.status(200).send(result.send);
-                else res.status(403).send(result.send);
-            } else {
+                if (result.bool === true) {
+                    logger.info("status successfully", {
+                        requestID: req.id,
+                        statusCode: 200,
+                        userID: req.user?.id,
+                    });
+                    res.status(200).send(result.send);
+                } else {
+                    logger.warn(
+                        typeof result.send === "string"
+                            ? result.send
+                            : "Forbidden",
+                        {
+                            requestID: req.id,
+                            statusCode: 403,
+                            userID: req.user?.id,
+                        }
+                    );
+                    res.status(403).send(result.send);
+                }
             }
         } else {
+            logger.warn("BAD REQUEST", {
+                requestID: req.id,
+                statusCode: 400,
+                userID: req.user?.id,
+            });
             res.status(400).send("Bad Request");
         }
     } catch (err) {
@@ -136,12 +182,33 @@ export async function updateAssigneeHandler(
                     Number(req.params.id),
                     data.assignee
                 );
-                if (result.bool === true)
+                if (result.bool === true) {
+                    logger.info("status successfully", {
+                        requestID: req.id,
+                        statusCode: 200,
+                        userID: req.user?.id,
+                    });
                     res.status(result.status).send(result.res);
-                else res.status(result.status).send(result.res);
-            } else {
+                } else {
+                    logger.warn(
+                        typeof result.res === "string"
+                            ? result.res
+                            : "Forbidden",
+                        {
+                            requestID: req.id,
+                            statusCode: 403,
+                            userID: req.user?.id,
+                        }
+                    );
+                    res.status(result.status).send(result.res);
+                }
             }
         } else {
+            logger.warn("BAD REQUEST", {
+                requestID: req.id,
+                statusCode: 400,
+                userID: req.user?.id,
+            });
             res.status(400).send("Bad Request");
         }
     } catch (err) {
@@ -161,11 +228,34 @@ export async function deleteTicketHandler(
                 const result = await ticketModule.deleteTask(
                     Number(req.params.id)
                 );
+                typeof result.send === "string"
+                    ? logger.warn(result.send, {
+                          requestID: req.id,
+                          statusCode: 500,
+                          userID: req.user?.id,
+                      })
+                    : logger.info("Deleted ticket successfully", {
+                          requestID: req.id,
+                          statusCode: 200,
+                          userID: req.user?.id,
+                      });
                 res.status(result.status).send(result.send);
             } else {
+                logger.warn("BAD REQUEST", {
+                    requestID: req.id,
+                    statusCode: 400,
+                    userID: req.user?.id,
+                });
                 res.status(500).send("Bad Request");
             }
-        } else res.status(403).send("Forbidden");
+        } else {
+            logger.warn("Forbidden", {
+                requestID: req.id,
+                statusCode: 403,
+                userID: req.user?.id,
+            });
+            res.status(403).send("Forbidden");
+        }
     } catch (err) {
         next(err);
     }

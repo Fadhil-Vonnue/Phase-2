@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { authenticate } from "./middleware/auth.js";
-import * as controller from "./ticket.repository.js";
+import { authenticate } from "../middleware/auth.js";
+import * as controller from "../repository/ticket.repository.js";
 export const ticketRouter = Router({ mergeParams: true });
 ticketRouter.use(authenticate);
 ticketRouter.get("/", controller.getTicketsHandler);

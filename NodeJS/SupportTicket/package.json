@@ -2,14 +2,24 @@
     "scripts": {
         "build": "tsc",
         "start": "npm run build -- -w",
-        "test": "NODE_OPTIONS=--experimental-vm-modules jest"
+        "test": "NODE_OPTIONS=--experimental-vm-modules jest",
+        "dev": "npx tsx src/server.ts",
+        "setup:db": "npm run db:generate && npm run db:reset && npm run db:seed",
+        "db:generate": "npx prisma generate --schema=src/prisma/schema.prisma",
+        "db:reset": "npx prisma migrate reset -f --schema=src/prisma/schema.prisma",
+        "db:seed": "npx tsx src/seed.ts",
+        "init": "psql mydb -f init.sql && npx tsx src/seed.ts"
     },
     "devDependencies": {
+        "@types/bcrypt": "^6.0.0",
+        "@types/cors": "^2.8.19",
         "@types/express": "^5.0.6",
+        "@types/hpp": "^0.2.7",
         "@types/jest": "^30.0.0",
         "@types/node": "^26.2.0",
         "@types/pg": "^8.21.0",
         "@types/supertest": "^7.2.1",
+        "@types/swagger-ui-express": "^4.1.8",
         "dotenv": "^17.4.2",
         "jest": "^30.4.2",
         "prisma": "^7.9.1",
@@ -20,7 +30,17 @@
     "dependencies": {
         "@prisma/adapter-pg": "^7.9.1",
         "@prisma/client": "^7.9.1",
+        "@types/jsonwebtoken": "^9.0.10",
+        "bcrypt": "^6.0.0",
+        "cors": "^2.8.6",
         "express": "^5.2.1",
-        "pg": "^8.23.0"
+        "express-rate-limit": "^8.6.2",
+        "helmet": "^8.3.0",
+        "hpp": "^0.2.3",
+        "jsonwebtoken": "^9.0.3",
+        "pg": "^8.23.0",
+        "rate-limiter": "^0.2.0",
+        "swagger-ui-express": "^5.0.1",
+        "winston": "^3.19.0"
     }
 }

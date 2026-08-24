@@ -4,6 +4,7 @@ import { prisma } from "./lib/prisma.js";
 import { type Request } from "express";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
+import { logger } from "./server.js";
 import { AuthenticatedUser } from "./types.js";
 export async function readFromDB(): Promise<Ticket[] | undefined | false> {
     try {
@@ -382,6 +383,7 @@ export async function validateUser(data: {
         console.log(match, res.password, data.password);
         if (match && id && name && email && role) {
             const token = await generateJWT({ id, name, email, role });
+
             return {
                 status: 200,
                 send: { message: "Login successful", token },
@@ -390,7 +392,7 @@ export async function validateUser(data: {
             return { status: 403, send: "Password doesnt match" };
         }
     } catch (err) {
-        return { status: 500, send: err };
+        return { status: 500, send: "Internal Server Error" };
     }
 }
 
