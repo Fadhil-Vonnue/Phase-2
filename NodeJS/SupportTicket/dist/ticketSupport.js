@@ -1,65 +1,105 @@
-import { readFile, writeFile } from "node:fs/promises";
-export async function readFromFile(filepath = "tickets.json") {
+import dotenv from "dotenv";
+dotenv.config();
+import { Client, DatabaseError } from "pg";
+console.log(process.env.DB_HOST);
+const { DB_HOST, DB_DATABASE, DB_PORT, DB_USER, DB_PASSWORD } = process.env;
+export const client = new Client({
+    host: DB_HOST,
+    database: DB_DATABASE,
+    port: Number(DB_PORT),
+    user: DB_USER,
+    password: DB_PASSWORD,
+});
+await client.connect();
+console.log(await client.query("SET search_path TO supportticket"));
+console.log(await client.query("SELECT * FROM tickets"));
+export async function readFromDB() {
     try {
-        const res = await readFile(filepath, "utf-8");
-        const data = await JSON.parse(res);
-        return data.tickets;
+        const res = await client.query("SELECT * FROM tickets");
+        return res.rows;
     }
     catch (err) {
         console.error(err);
         return false;
     }
 }
-export async function writeToFile(data, filepath = "tickets.json", option = "utf-8") {
+export async function addToDB(data) {
     try {
-        await writeFile(filepath, JSON.stringify(data), "utf-8");
+        const query = {
+            text: "INSERT INTO tickets(title,ticket_desc,priority,status,cust_id,category_id) VALUES ($1,$2,$3,$4,$5,$6) RETURNING * ",
+            values: [
+                data.title,
+                data.description,
+                data.priority,
+                "pending",
+                data.customer_id,
+                data.category_id,
+            ],
+        };
+        const res = await client.query(query);
+        console.log(res);
     }
     catch (err) {
-        console.error(err);
+        if (err instanceof DatabaseError) {
+            throw new Error(err.detail);
+        }
     }
 }
 export async function createTicket(ticket) {
     try {
-        let dataArr = await readFromFile();
-        let data;
-        let maxID = 100;
-        if (dataArr !== undefined && dataArr) {
-            data = { tickets: dataArr };
-            dataArr.map((el) => {
-                maxID = Math.max(maxID, el.id ? el.id : 0);
-            });
-            const ticket1 = {
-                ...ticket,
-                assignee: "none",
-                status: "Pending",
-                id: maxID + 1,
-            };
-            dataArr.push(ticket1);
-            await writeToFile(data);
-        }
-        else if (dataArr === undefined) {
-            data = { tickets: dataArr };
-            const ticket1 = {
-                ...ticket,
-                assignee: "none",
-                status: "Pending",
-                id: maxID,
-            };
-            data = { tickets: [ticket1] };
-        }
-        else {
-            await writeToFile({ tickets: [] });
-        }
+        const data = {
+            title: ticket.title,
+            description: ticket.description,
+            priority: ticket.priority,
+            category_id: ticket.category_id,
+            customer_id: ticket.customer_id,
+        };
+        await addToDB(data);
+        return true;
+    }
+    catch (err) {
+        if (err instanceof Error)
+            return { status: 500, send: err.message };
+        else
+            return { status: 500, send: "INTERNAL SERVER ERROR" };
+    }
+}
+export async function createCustomer(name) {
+    try {
+        const query = {
+            text: "INSERT INTO customers(name) VALUES ($1) RETURNING * ",
+            values: [name],
+        };
+        const res = await client.query(query);
+        console.log(res);
         return true;
     }
     catch (err) {
         console.error(err);
-        return false;
+        if (err instanceof DatabaseError)
+            return { status: 500, send: err.detail };
+        else
+            return { status: 500, send: "Internal server error" };
+    }
+}
+export async function createCategories(category) {
+    try {
+        const query = {
+            text: "INSERT INTO categories(category) VALUES ($1) RETURNING * ",
+            values: [category],
+        };
+        const res = await client.query(query);
+        console.log(res);
+        return true;
+    }
+    catch (err) {
+        console.error(err);
+        return { status: 500, send: err };
     }
 }
 export async function listTickets() {
     try {
-        const ticketArr = await readFromFile();
+        const ticketArr = await readFromDB();
         if (ticketArr !== undefined && ticketArr) {
             return { status: 200, body: ticketArr };
         }
@@ -73,70 +113,78 @@ export async function listTickets() {
     }
 }
 export async function viewTicket(id) {
-    const dataArr = await readFromFile();
-    if (dataArr !== undefined && dataArr) {
-        const data = dataArr.filter((el) => el.id === id)[0];
-        if (data)
-            return { status: 200, body: data };
-        else
+    try {
+        const dataArr = await readFromDB();
+        if (dataArr !== undefined && dataArr) {
+            const data = dataArr.filter((el) => el.ticket_id === id)[0];
+            if (data)
+                return { status: 200, body: data };
+            else
+                return { status: 204, body: [] };
+        }
+        else if (dataArr === undefined) {
             return { status: 204, body: [] };
+        }
+        else {
+            return { status: 500, send: "Internal server error" };
+        }
     }
-    else if (dataArr === undefined) {
-        return { status: 204, body: [] };
-    }
-    else {
-        return { status: 500, send: "Internal server error" };
+    catch (err) {
+        console.error(err);
+        if (err instanceof DatabaseError)
+            return { status: 500, send: err.detail };
+        else
+            return { status: 500, send: "Internal server error" };
     }
 }
-export async function assign(id, assignee) {
-    const dataArr = await readFromFile();
-    if (dataArr !== undefined && dataArr) {
-        dataArr.map((data) => {
-            if (data.id === id) {
-                data.assignee = assignee;
-            }
-            return data;
+export async function assign(id, assigneeID) {
+    try {
+        const res = await client.query({
+            text: "INSERT INTO assignments VALUES($1,$2)",
+            values: [id, assigneeID],
         });
-        await writeToFile({ tickets: dataArr });
+        console.log(res);
         return true;
     }
-    else {
-        console.log("COULDNT ASSIGN");
-        return false;
+    catch (err) {
+        console.error(err);
+        if (err instanceof DatabaseError)
+            return { status: 500, send: err.detail };
+        else
+            return { status: 500, send: "Internal server error" };
     }
 }
 export async function updateStatus(id, status) {
-    const dataArr = await readFromFile();
-    if (dataArr !== undefined && dataArr) {
-        dataArr.map((data) => {
-            if (data.id === id) {
-                data.status = status;
-            }
-            return data;
+    try {
+        const res = await client.query({
+            text: "UPDATE tickets SET status = $1 WHERE ticket_id=$2 ",
+            values: [status, id],
         });
-        await writeToFile({ tickets: dataArr });
+        console.log(res);
         return true;
     }
-    else {
-        console.log("COULDNT ASSIGN");
-        return false;
+    catch (err) {
+        console.error(err);
+        if (err instanceof DatabaseError)
+            return { status: 500, send: err.detail };
+        else
+            return { status: 500, send: "Internal server error" };
     }
 }
 export async function deleteTask(id) {
-    const dataArr = await readFromFile();
-    if (dataArr !== undefined && dataArr) {
-        const newDataArr = dataArr.filter((data) => data.id !== id);
-        if (newDataArr.length !== dataArr.length) {
-            await writeToFile({ tickets: newDataArr });
-            return { status: 200, send: "Successfull Delete" };
-        }
-        else {
-            console.log("NOT FOUND");
-            return { status: 204, send: "Invalid ID" };
-        }
+    try {
+        const res = await client.query({
+            text: " DELETE FROM tickets WHERE ticket_id=$1 ",
+            values: [id],
+        });
+        console.log(res);
+        return { status: 200, send: res };
     }
-    else {
-        console.log("COULDNT DELETE");
-        return { status: 500, send: "COULDNT DELETE" };
+    catch (err) {
+        console.error(err);
+        if (err instanceof DatabaseError)
+            return { status: 500, send: err.detail };
+        else
+            return { status: 500, send: "Internal server error" };
     }
 }

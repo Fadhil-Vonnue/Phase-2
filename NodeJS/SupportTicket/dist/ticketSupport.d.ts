@@ -1,6 +1,19 @@
-export declare function readFromFile(filepath?: string): Promise<Ticket[] | undefined | false>;
-export declare function writeToFile(data: Record<string, Ticket[] | undefined>, filepath?: string, option?: string): Promise<void>;
-export declare function createTicket(ticket: TicketInput): Promise<boolean>;
+import { Client } from "pg";
+export declare const client: Client;
+export declare function readFromDB(): Promise<Ticket[] | undefined | false>;
+export declare function addToDB(data: TicketInput): Promise<void>;
+export declare function createTicket(ticket: TicketInput): Promise<true | {
+    status: number;
+    send: string;
+}>;
+export declare function createCustomer(name: string): Promise<true | {
+    status: number;
+    send: string | undefined;
+}>;
+export declare function createCategories(category: string): Promise<true | {
+    status: number;
+    send: unknown;
+}>;
 export declare function listTickets(): Promise<{
     status: number;
     body: Ticket[];
@@ -20,22 +33,32 @@ export declare function viewTicket(id: number): Promise<{
     send?: undefined;
 } | {
     status: number;
-    send: string;
+    send: string | undefined;
     body?: undefined;
 }>;
-export declare function assign(id: number, assignee: string): Promise<boolean>;
-export declare function updateStatus(id: number, status: "Pending" | "Completed"): Promise<boolean>;
+export declare function assign(id: number, assigneeID: number): Promise<true | {
+    status: number;
+    send: string | undefined;
+}>;
+export declare function updateStatus(id: number, status: "pending" | "completed"): Promise<true | {
+    status: number;
+    send: string | undefined;
+}>;
 export declare function deleteTask(id: number): Promise<{
     status: number;
-    send: string;
+    send: import("pg").QueryResult<any>;
+} | {
+    status: number;
+    send: string | undefined;
 }>;
-type TicketInput = Omit<Ticket, "id" | "status" | "assignee">;
+type TicketInput = Omit<Ticket, "ticket_id" | "status">;
 export type Ticket = {
-    id: number;
+    ticket_id: number;
     title: string;
     description: string;
-    status: "Pending" | "Completed";
+    status: "pending" | "completed";
     priority: "High" | "Medium" | "Low";
-    assignee: string;
+    category_id: number;
+    customer_id: number;
 };
 export {};
