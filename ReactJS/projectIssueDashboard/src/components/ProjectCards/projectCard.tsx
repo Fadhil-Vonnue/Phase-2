@@ -14,11 +14,14 @@ function ProjectCard({
         <>
             <div className="projectCard">
                 <div className="projectTop">
-                    <div className="projectID">id:{id}</div>
-                    <div className="projectTitle">
-                        <u>{title}</u>
+                    <div className="projectID">
+                        <span className="red">#{id}:</span> {title}
                     </div>
-                    <div className="projectStatus">{status}</div>
+                    <div
+                        className={`projectStatus ${status === "Active" ? "active" : "pending"} `}
+                    >
+                        {status}
+                    </div>
                 </div>
                 <div className="projectDesc">{desc}</div>
             </div>

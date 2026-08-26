@@ -4,21 +4,36 @@ function IssueCard({
     status,
     id,
     desc,
+    className,
+    overdue,
 }: {
     priority: string;
     status: string;
     id: number;
     desc: string;
+    className: string;
+    overdue: string;
 }) {
     return (
         <>
-            <div className="issueCard">
+            <div className={`issueCard ${className}`}>
                 <div className="issueTop">
-                    <div className="issueID">id:{id}</div>
-                <div className="issueRight">
+                    <div className="issueLeft">
+                        <div className="issueID">#{id}</div>
                         <div className="issuePriority">
-                            {priority}
+                            <img
+                                className="prioritySvg"
+                                src={`./src/assets/${priority.toLowerCase()}.svg`}
+                                alt=""
+                            />
                         </div>
+                    </div>
+                    <div className="issueRight">
+                        {overdue === "" ? (
+                            ""
+                        ) : (
+                            <div className="overdue">Overdue</div>
+                        )}
                         <div className="issueStatus">{status}</div>
                     </div>
                 </div>

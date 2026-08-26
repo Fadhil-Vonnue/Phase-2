@@ -1,8 +1,10 @@
 import "./App.css";
 import Header from "./components/Header/header";
 import SideBar from "./components/Sidebar/sidebar";
-import ProjectCard from "./components/ProjectCards/projectCard";
-import IssueCard from "./components/IssueCards/issueCard";
+// import ProjectCard from "./components/ProjectCards/projectCard";
+// import IssueCard from "./components/IssueCards/issueCard";
+import ListProjects from "./projectList";
+import List from "./issueList";
 function App() {
     return (
         <>
@@ -13,53 +15,17 @@ function App() {
                     <u>
                         <h2>Projects</h2>
                     </u>
-                    <div className="projectContainer">
-                        <ProjectCard
-                            title="Project1"
-                            id={1}
-                            status="Pending"
-                            desc="THIS IS FIRST PROJECT"
-                        />
-                        <ProjectCard
-                            title="Project1"
-                            id={1}
-                            status="Pending"
-                            desc="THIS IS FIRST PROJECT"
-                        />
-                        <ProjectCard
-                            title="Project1"
-                            id={1}
-                            status="Pending"
-                            desc="THIS IS FIRST PROJECT"
-                        />
-                        <ProjectCard
-                            title="Project1"
-                            id={1}
-                            status="Pending"
-                            desc="THIS IS FIRST PROJECT"
-                        />
-                        <ProjectCard
-                            title="Project1"
-                            id={1}
-                            status="Pending"
-                            desc="THIS IS FIRST PROJECT"
-                        />
-                        <ProjectCard
-                            title="Project1"
-                            id={1}
-                            status="Pending"
-                            desc="THIS IS FIRST PROJECT"
-                        />
-                    </div>
+                    <ListProjects />
                     <h2>Issues</h2>
-                    <div className="issueContainer">
+                    {/* <div className="issueContainer">
                         <IssueCard
                             priority="Low"
                             id={1}
                             status="Pending"
                             desc="THIS IS FIRST PROJECT"
                         />
-                    </div>
+                    </div> */}
+                    <List />
                 </div>
             </main>
         </>

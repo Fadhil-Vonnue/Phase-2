@@ -3,10 +3,63 @@
     flex-direction: column;
     border-radius: 8px;
     border: 1px solid white;
-    padding: 5px;
+    padding: 10px;
     width: 350px;
 }
 .issueTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.issueStatus {
+    padding: 5px 10px;
+    border-radius: 20px;
+    background-color: rgba(251, 191, 36, 0.1);
+    color: #fbbf24;
+    border: 1px solid rgba(251, 191, 36, 0.2);
+}
+.issueDesc {
+    border-top: 1px solid rgba(128, 128, 128, 0.397);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.issueRight {
+    display: flex;
+    gap: 5px;
+}
+.issuePriority {
+    display: flex;
+    align-items: center;
+}
+.issueCard.completed {
+    display: flex;
+    flex-direction: column;
+    border-radius: 8px;
+    border: 1px solid rgb(0, 204, 160);
+    width: 350px;
+}
+.issueCard.completed .issueStatus {
+    background-color: rgba(34, 197, 94, 0.1);
+    color: #4ade80;
+    border: 1px solid rgba(34, 197, 94, 0.2);
+}
+.overdue {
+    padding: 5px 10px;
+    border-radius: 20px;
+    background-color: rgba(197, 34, 34, 0.1);
+    color: #de544a;
+    border: 1px solid rgba(197, 34, 34, 0.2);
+}
+.issueLeft {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding-right: 5px;
+    justify-content: space-between;
+}
+/* .issueTop {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -29,4 +82,8 @@
     padding: 5px 10px;
     border-radius: 20px;
     border: 1px solid white;
+} */
+.prioritySvg {
+    width: 25px;
+    height: 25px;
 }
