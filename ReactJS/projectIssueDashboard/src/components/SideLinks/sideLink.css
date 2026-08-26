@@ -1,0 +1,16 @@
+.sideBarLink {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid white;
+}
+.svg {
+    width: 20px;
+    height: 20px;
+}
+.sideBarText {
+    width: 100%;
+    justify-content: center;
+}

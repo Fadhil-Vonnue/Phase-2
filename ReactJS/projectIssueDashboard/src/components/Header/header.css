@@ -1,0 +1,12 @@
+.header {
+    display: flex;
+    border-bottom: 1px solid white;
+    width: 100%;
+    justify-content: space-between;
+    padding: 0px 10px;
+}
+.titleContainer {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}

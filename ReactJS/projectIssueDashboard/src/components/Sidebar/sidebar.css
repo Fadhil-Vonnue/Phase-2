@@ -1,0 +1,7 @@
+.sideBar {
+    display: flex;
+    flex-direction: column;
+    width: 250px;
+    justify-content: center;
+    height: 100%;
+}
