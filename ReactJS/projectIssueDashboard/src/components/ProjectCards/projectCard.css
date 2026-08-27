@@ -1,0 +1,23 @@
+.projectCard {
+    display: flex;
+    flex-direction: column;
+    border-radius: 8px;
+    border: 1px solid white;
+    padding: 5px;
+    width: 350px;
+}
+.projectTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.projectStatus {
+    padding: 5px 10px;
+    border-radius: 20px;
+    border: 1px solid white;
+}
+.projectDesc {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}

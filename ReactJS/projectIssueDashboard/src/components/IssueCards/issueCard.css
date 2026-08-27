@@ -1,0 +1,32 @@
+.issueCard {
+    display: flex;
+    flex-direction: column;
+    border-radius: 8px;
+    border: 1px solid white;
+    padding: 5px;
+    width: 350px;
+}
+.issueTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.issueStatus {
+    padding: 5px 10px;
+    border-radius: 20px;
+    border: 1px solid white;
+}
+.issueDesc {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.issueRight {
+    display: flex;
+    gap: 5px;
+}
+.issuePriority {
+    padding: 5px 10px;
+    border-radius: 20px;
+    border: 1px solid white;
+}
