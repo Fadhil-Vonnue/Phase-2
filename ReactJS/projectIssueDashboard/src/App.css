@@ -1,15 +1,20 @@
+* {
+    box-sizing: border-box;
+}
 main {
     display: flex;
     width: 100%;
 }
 .mainContent {
-    width: 100%;
+    width: 80%;
+    margin-right: auto;
+    display: flex;
+    flex-direction: column;
     padding: 20px;
 }
-* {
-    box-sizing: border-box;
-}
 .projectContainer {
+    max-width: 100%;
+    width: fit-content;
     margin-left: auto;
     margin-right: auto;
     display: flex;
@@ -18,8 +23,6 @@ main {
     /* justify-content: space-around; */
 }
 .issueContainer {
-    margin-left: auto;
-    margin-right: auto;
     display: flex;
     flex-wrap: wrap;
     gap: 20px;
@@ -32,4 +35,128 @@ main {
         flex-direction: row !important;
         width: 100% !important;
     }
+}
+.addIssue {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    padding: 20px 0;
+    padding-top: 0;
+    gap: 10px;
+    overflow: hidden;
+    display: none;
+}
+.addIssue button {
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(128, 128, 128, 0.322);
+    background: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+/* .filterBut,
+.sortBut {
+} */
+.issueHeader {
+    margin: 10px 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+}
+.issueHeader h2 {
+    justify-content: center;
+    display: flex;
+    width: 100%;
+    align-items: center;
+}
+.issueHeader button {
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(128, 128, 128, 0.322);
+    background: none;
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+}
+.flex {
+    display: flex !important;
+}
+.filterAccordion {
+    width: 100%;
+    justify-content: flex-end;
+    align-items: center;
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    display: none;
+}
+.filterAccordion select {
+    padding: 5px 20px;
+}
+.searchbox form {
+    display: flex;
+    flex: 1;
+    background-color: hsl(0, 0%, 7%);
+}
+input[type="text"] {
+    font-family: "Roboto";
+    font-size: 16px;
+    line-height: 2.2rem;
+    font-weight: 400;
+    padding: 1px 0;
+    margin: 0;
+    width: 100%;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    outline: none;
+}
+.searchboxtop {
+    display: flex;
+    /* width: 100%; */
+    height: 40px;
+    /* margin: 0 0 0 40px; */
+    padding: 0 4px;
+    background: none;
+    /* background-color: hsl(0, 0%, 7%); */
+    /* border-color: rgb(48, 48, 48); */
+}
+.searchbox {
+    display: flex;
+    position: relative;
+    align-items: center;
+    border: 1px solid rgb(48, 48, 48);
+    /* border-color:rgba(255, 255, 255, 0.2); */
+    background-color: hsl(0, 0%, 7%);
+    box-shadow: none;
+    /* border: 1px solid; */
+    border-right: 0;
+    border-radius: 40px 0 0 40px;
+    /* margin-left: 32px; */
+    padding: 0 4px 0 16px;
+    flex: 1;
+    cursor: text;
+    /* color: #fff; */
+}
+.searchboxtop .searchbutton {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    border: 1px solid hsl(0, 0%, 18.82%);
+    background-color: hsla(0, 0%, 100%, 0.08);
+    width: 64px;
+    border-radius: 0 40px 40px 0;
+}
+#sortField,
+#sortDirection {
+    display: none;
+}
+.flexbox {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
 }
