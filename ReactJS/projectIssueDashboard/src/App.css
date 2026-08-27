@@ -17,6 +17,13 @@ main {
     gap: 20px;
     /* justify-content: space-around; */
 }
+.issueContainer {
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
 @media (width <= 510px) {
     main {
         flex-direction: column;
