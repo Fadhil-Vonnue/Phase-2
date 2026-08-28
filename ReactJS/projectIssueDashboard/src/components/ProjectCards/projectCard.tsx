@@ -1,4 +1,5 @@
 import "./projectCard.css";
+import Badge from "../Badge/badge";
 function ProjectCard({
     title,
     status,
@@ -17,11 +18,10 @@ function ProjectCard({
                     <div className="projectID">
                         <span className="red">#{id}:</span> {title}
                     </div>
-                    <div
-                        className={`projectStatus ${status === "Active" ? "active" : "pending"} `}
-                    >
-                        {status}
-                    </div>
+                    <Badge
+                        className={`${status === "Active" ? "Medium" : "Low"}`}
+                        badgeName={status}
+                    />
                 </div>
                 <div className="projectDesc">{desc}</div>
             </div>

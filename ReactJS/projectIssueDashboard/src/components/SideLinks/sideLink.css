@@ -1,4 +1,4 @@
-.sideBarLink {
+/* .sideBarLink {
     display: flex;
     gap: 10px;
     padding: 10px;
@@ -13,4 +13,57 @@
 .sideBarText {
     width: 100%;
     justify-content: center;
+}
+@media (width <= 400px) {
+    .sideBarText {
+        display: none;
+    }
+} */
+.sideBarLink {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.sideBarLink:hover {
+    background-color: var(--social-bg);
+    border-color: var(--border);
+    color: var(--text-h);
+}
+
+.svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    filter: invert(0.7) brightness(1);
+    transition: filter 0.2s ease;
+}
+
+.sideBarLink:hover .svg {
+    filter: invert(1) brightness(2);
+}
+
+.sideBarText {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    white-space: nowrap;
+}
+
+@media (max-width: 400px) {
+    .sideBarLink {
+        justify-content: center;
+        padding: 10px;
+    }
+    .sideBarText {
+        display: none;
+    }
 }

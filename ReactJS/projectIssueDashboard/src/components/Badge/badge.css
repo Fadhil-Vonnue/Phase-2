@@ -1,0 +1,24 @@
+.overdue,
+.highBadge {
+    padding: 5px 10px;
+    border-radius: 20px;
+    background-color: rgba(197, 34, 34, 0.1);
+    color: #de544a;
+    border: 1px solid rgba(197, 34, 34, 0.2);
+}
+.issueStatus,
+.mediumBadge {
+    padding: 5px 10px;
+    border-radius: 20px;
+    background-color: rgba(251, 191, 36, 0.1);
+    color: #fbbf24;
+    border: 1px solid rgba(251, 191, 36, 0.2);
+}
+.projectStatus.active,
+.lowBadge {
+    padding: 5px 10px;
+    border-radius: 20px;
+    background-color: rgba(34, 197, 94, 0.1);
+    color: #4ade80;
+    border: 1px solid rgba(34, 197, 94, 0.2);
+}

@@ -1,10 +1,13 @@
-.issueCard {
+/* .issueCard {
     display: flex;
     flex-direction: column;
     border-radius: 8px;
     border: 1px solid white;
     padding: 10px;
     width: 350px;
+}
+.issueCard:hover {
+    box-shadow: var(--shadow-card);
 }
 .issueTop {
     display: flex;
@@ -19,10 +22,11 @@
     border: 1px solid rgba(251, 191, 36, 0.2);
 }
 .issueDesc {
+    padding: 5px;
     text-align: left;
     border-top: 1px solid rgba(128, 128, 128, 0.397);
     display: flex;
-    /* justify-content: center; */
+
     align-items: center;
 }
 .issueRight {
@@ -60,31 +64,181 @@
     padding-right: 5px;
     justify-content: space-between;
 }
-/* .issueTop {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-.issueStatus {
-    padding: 5px 10px;
-    border-radius: 20px;
-    border: 1px solid white;
-}
-.issueDesc {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-.issueRight {
-    display: flex;
-    gap: 5px;
-}
-.issuePriority {
-    padding: 5px 10px;
-    border-radius: 20px;
-    border: 1px solid white;
-} */
+
 .prioritySvg {
     width: 25px;
     height: 25px;
+}
+.labelContainer {
+    display: flex;
+    gap: 5px;
+    padding: 5px 0;
+    flex-wrap: wrap;
+}
+.label {
+    padding: 5px 10px;
+    background-color: black;
+    border-radius: 20px;
+}
+.issueTitle {
+    display: flex;
+    justify-content: center;
+}
+.issueEdit {
+    background: none;
+    border: none;
+} */
+
+.issueCard {
+    display: flex;
+    flex-direction: column;
+    width: 350px;
+    padding: 16px;
+    background-color: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow:
+        0 4px 6px -1px rgba(0, 0, 0, 0.2),
+        0 2px 4px -1px rgba(0, 0, 0, 0.1);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.issueCard:hover {
+    transform: translateY(-2px);
+    border-color: rgba(192, 132, 252, 0.4);
+    box-shadow:
+        0 20px 25px -5px rgba(0, 0, 0, 0.5),
+        0 10px 10px -5px rgba(0, 0, 0, 0.4);
+}
+
+.issueCard.completed {
+    border-color: rgba(34, 197, 94, 0.4);
+}
+
+.issueCard.completed:hover {
+    border-color: rgba(34, 197, 94, 0.8);
+    box-shadow: 0 20px 25px -5px rgba(34, 197, 94, 0.05);
+}
+
+.issueTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.issueLeft {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    padding-right: 5px;
+}
+
+.issueRight {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.issueTitle {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-h);
+    display: flex;
+    justify-content: center;
+}
+
+.issueDesc {
+    display: flex;
+    align-items: center;
+    padding: 12px 4px 0 4px;
+    margin-top: 8px;
+    text-align: left;
+    font-size: 14px;
+    color: var(--text);
+    border-top: 1px solid var(--border);
+    line-height: 1.5;
+}
+
+.issueStatus {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    background-color: rgba(251, 191, 36, 0.1);
+    color: #fbbf24;
+    border: 1px solid rgba(251, 191, 36, 0.25);
+}
+
+.issueCard.completed .issueStatus {
+    background-color: rgba(34, 197, 94, 0.1);
+    color: #4ade80;
+    border: 1px solid rgba(34, 197, 94, 0.25);
+}
+
+.overdue {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    background-color: rgba(239, 68, 68, 0.1);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+.issuePriority {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.prioritySvg {
+    width: 20px;
+    height: 20px;
+    opacity: 0.8;
+}
+
+.labelContainer {
+    display: flex;
+    gap: 6px;
+    padding: 8px 0;
+    flex-wrap: wrap;
+}
+
+.label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    padding: 3px 8px;
+    background-color: var(--social-bg);
+    border: 1px solid var(--border);
+    color: var(--text-h);
+    border-radius: 4px;
+}
+
+.issueEdit {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition:
+        background-color 0.2s ease,
+        opacity 0.2s ease;
+    opacity: 0.6;
+}
+
+.issueEdit:hover {
+    background-color: var(--border);
+    opacity: 1;
 }
