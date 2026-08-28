@@ -8,6 +8,7 @@ main {
 .mainContent {
     width: 80%;
     margin-right: auto;
+    margin-left: auto;
     display: flex;
     flex-direction: column;
     padding: 20px;
@@ -35,6 +36,16 @@ main {
         flex-direction: row !important;
         width: 100% !important;
     }
+}
+.flip {
+    transform: rotate(180deg);
+}
+#sortDirectionButton {
+    display: none;
+}
+select {
+    background-color: rgb(21, 22, 28);
+    border: 1px solid rgba(128, 128, 128, 0.322);
 }
 .addIssue {
     display: flex;
@@ -100,7 +111,7 @@ main {
     flex: 1;
     background-color: hsl(0, 0%, 7%);
 }
-input[type="text"] {
+.searchbox input[type="text"] {
     font-family: "Roboto";
     font-size: 16px;
     line-height: 2.2rem;

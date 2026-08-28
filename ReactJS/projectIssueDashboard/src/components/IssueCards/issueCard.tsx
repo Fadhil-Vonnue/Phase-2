@@ -1,4 +1,6 @@
 import "./issueCard.css";
+import { type IssueInput } from "../../types";
+import Badge from "../Badge/badge";
 function IssueCard({
     priority,
     status,
@@ -6,14 +8,48 @@ function IssueCard({
     desc,
     className,
     overdue,
+    labels,
+    assignee,
+    title,
+    duedate,
+    project,
+    setFormData,
 }: {
+    formData: IssueInput;
+    setFormData: (newIssue: IssueInput) => void;
     priority: string;
     status: string;
     id: number;
     desc: string;
     className: string;
     overdue: string;
+    labels: string[];
+    assignee: string;
+    title: string;
+    project: string;
+    duedate: string;
 }) {
+    const list = labels.map((el) => {
+        if (el !== "") return <span className="label">{el}</span>;
+    });
+    function editHandler() {
+        setFormData({
+            priority,
+            date: duedate,
+            id,
+            status,
+            desc,
+            labels: labels.join(","),
+            assignee,
+            title,
+            project,
+            edit: true,
+        });
+        const modal = document.querySelector(".issueModal") as HTMLElement;
+        modal!.style.display = "flex";
+        window.scrollTo(0, 0);
+        document.body.style.overflow = "hidden";
+    }
     return (
         <>
             <div className={`issueCard ${className}`}>
@@ -32,11 +68,31 @@ function IssueCard({
                         {overdue === "" ? (
                             ""
                         ) : (
-                            <div className="overdue">Overdue</div>
+                            // <div className="overdue">Overdue</div>
+                            <Badge className="High" badgeName="Overdue" />
                         )}
-                        <div className="issueStatus">{status}</div>
+                        <Badge
+                            className={`${status === "Active" ? "Medium" : "Low"}`}
+                            badgeName={status}
+                        />
+                        <button
+                            onClick={editHandler}
+                            className="issueEdit flexbox"
+                        >
+                            <img
+                                src="./src/assets/edit.svg"
+                                width={20}
+                                height={20}
+                                alt=""
+                            />
+                        </button>
                     </div>
                 </div>
+                <div className="issueTitle">Title: {title}</div>
+                <div className="issueProject">Project: {project}</div>
+                <div className="issueDue">Due Date: {duedate}</div>
+                <span className="assignee">Assignee: {assignee}</span>
+                <div className="labelContainer">{list}</div>
                 <div className="issueDesc">{desc}</div>
             </div>
         </>

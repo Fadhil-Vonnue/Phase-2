@@ -1,9 +1,9 @@
 .issueModal {
     display: none;
     position: absolute;
-    width: calc(100% - 250px);
-    height: calc(100% - 92px);
-    top: 100px;
+    width: calc(100%);
+    height: calc(100%);
+    top: 0;
     right: 0;
     background-color: rgba(0, 0, 0, 0.411);
     backdrop-filter: blur(5px);
@@ -11,14 +11,32 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    z-index: 100;
 }
-form {
+.issueModal form {
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
-form input,
+.issueModal form input,
 select {
     padding: 10px;
     border-radius: 4px;
+}
+.errorField {
+    color: red;
+}
+.issueForm {
+    overflow: scroll;
+    max-height: 80%;
+    width: 50%;
+    max-width: 500px;
+    scrollbar-width: none;
+    min-width: 300px;
+}
+
+@media (width<=425px) {
+    .issueForm {
+        min-width: 0;
+    }
 }

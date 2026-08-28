@@ -1,17 +1,10 @@
-.projectCard {
+/* .projectCard {
     display: flex;
     flex-direction: column;
     border-radius: 8px;
     border: 1px solid white;
     padding: 10px;
     width: 350px;
-    /* background:
-        linear-gradient(
-            180deg,
-            rgba(255, 255, 255, 17%) 0%,
-            rgba(255, 255, 255, 0) 25%
-        ),
-        linear-gradient(135deg, #16171d, #16171d); */
 }
 .projectTop {
     display: flex;
@@ -42,4 +35,76 @@
     background-color: rgba(34, 197, 94, 0.1);
     color: #4ade80;
     border: 1px solid rgba(34, 197, 94, 0.2);
+} */
+.projectCard {
+    display: flex;
+    flex-direction: column;
+    width: 350px;
+    padding: 16px;
+    background-color: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow:
+        0 4px 6px -1px rgba(0, 0, 0, 0.2),
+        0 2px 4px -1px rgba(0, 0, 0, 0.1);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.projectCard:hover {
+    transform: translateY(-2px);
+    border-color: rgba(192, 132, 252, 0.4);
+    box-shadow:
+        0 20px 25px -5px rgba(0, 0, 0, 0.5),
+        0 10px 10px -5px rgba(0, 0, 0, 0.4);
+}
+
+.projectTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.projectDesc {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 4px 0 4px;
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--text);
+    border-top: 1px solid var(--border);
+    line-height: 1.5;
+}
+
+.projectStatus {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    background-color: var(--social-bg);
+    color: var(--text-h);
+    border: 1px solid var(--border);
+    transition: all 0.2s ease;
+}
+
+.projectStatus.active {
+    background-color: rgba(251, 191, 36, 0.1);
+    color: #fbbf24;
+    border: 1px solid rgba(251, 191, 36, 0.25);
+}
+
+.projectStatus.pending {
+    background-color: rgba(34, 197, 94, 0.1);
+    color: #4ade80;
+    border: 1px solid rgba(34, 197, 94, 0.25);
+}
+
+.red {
+    color: #f87171;
+    font-weight: 500;
 }

@@ -7,50 +7,65 @@ import ListProjects from "./projectList";
 import List from "./issueList";
 import IssueModal from "./components/Modal/issueModal";
 import { useState } from "react";
+import { type Issue } from "./types";
 const issueCards: Issue[] = [
     {
         priority: "Low",
-        date: "01/15/2026",
+        date: "2026-01-15",
         id: 1,
         status: "Active",
         desc: "Fix layout displacement and alignment issues inside global sidebar wrapper.",
+        labels: ["IT", "MERN"],
+        assignee: "Rahul",
+        title: "Telemetry Dashboard UI",
+        project: "PROJECT 1",
     },
     {
         priority: "High",
-        date: "03/12/2026",
+        date: "2026-03-12",
         id: 2,
         status: "Active",
         desc: "Patch expired session handling failure bypassing API token validations.",
+        labels: ["IT", "MERN"],
+        assignee: "Rahul",
+        title: "Telemetry Dashboard UI",
+        project: "PROJECT 2",
     },
     {
         priority: "Medium",
-        date: "05/01/2026",
+        date: "2026-05-01",
         id: 3,
         status: "Active",
         desc: "Optimize full-text indexing latency to improve overall asset search speeds.",
+        labels: ["IT", "MERN"],
+        assignee: "Rahul",
+        title: "Telemetry Dashboard UI",
+        project: "PROJECT 3",
     },
     {
         priority: "High",
-        date: "02/28/2026",
+        date: "2026-02-28",
         id: 4,
         status: "Completed",
         desc: "Investigate database connection leaks stalling backend data analytics ingestion.",
+        labels: ["IT", "MERN"],
+        assignee: "Rahul",
+        title: "Telemetry Dashboard UI",
+        project: "PROJECT 4",
     },
     {
         priority: "Low",
-        date: "08/14/2026",
+        date: "2026-08-14",
         id: 5,
         status: "Active",
         desc: "Re-encode compression configurations across the asset content delivery network.",
+        labels: ["IT", "MERN"],
+        assignee: "Rahul",
+        title: "Telemetry Dashboard UI",
+        project: "PROJECT 5",
     },
 ];
-interface Issue {
-    id: number;
-    priority: string;
-    status: "Active" | "Completed";
-    date: string;
-    desc: string;
-}
+
 const projectCards: {
     title: string;
     status: string;
@@ -153,13 +168,8 @@ function App() {
                 )
                     return true;
             return false;
-            return false;
         });
-        const sortPriority: Record<string, number> = {
-            Low: 1,
-            Medium: 2,
-            High: 3,
-        };
+
         switch (filterValues.sortField) {
             case "id": {
                 if (filterValues.sortDirection === "asc")
@@ -168,6 +178,11 @@ function App() {
                 break;
             }
             case "priority": {
+                const sortPriority: Record<string, number> = {
+                    Low: 1,
+                    Medium: 2,
+                    High: 3,
+                };
                 if (filterValues.sortDirection === "asc")
                     data.sort(
                         (a, b) =>
@@ -177,6 +192,25 @@ function App() {
                     data.sort(
                         (a, b) =>
                             sortPriority[b.priority] - sortPriority[a.priority]
+                    );
+                break;
+            }
+            case "status": {
+                const sortStatus: Record<string, number> = {
+                    active: 1,
+                    completed: 2,
+                };
+                if (filterValues.sortDirection === "asc")
+                    data.sort(
+                        (a, b) =>
+                            sortStatus[a.status.toLowerCase()] -
+                            sortStatus[b.status.toLowerCase()]
+                    );
+                else
+                    data.sort(
+                        (a, b) =>
+                            sortStatus[b.status.toLowerCase()] -
+                            sortStatus[a.status.toLowerCase()]
                     );
                 break;
             }
@@ -207,7 +241,19 @@ function App() {
     }
     function handleSort() {
         document.querySelector("#sortField")?.classList.toggle("flex");
-        document.querySelector("#sortDirection")?.classList.toggle("flex");
+        document
+            .querySelector("#sortDirectionButton")
+            ?.classList.toggle("flex");
+    }
+    function handleSortDirection(e: React.MouseEvent) {
+        const parent = e.currentTarget as HTMLButtonElement;
+        const img = parent.querySelector("img");
+        img?.classList.toggle("flip");
+        parent.dataset.id = parent.dataset.id === "desc" ? "asc" : "desc";
+        setFilterValues({
+            ...filterValues,
+            sortDirection: parent.dataset.id,
+        });
     }
     function resetHandler() {
         setFilterValues({
@@ -218,6 +264,17 @@ function App() {
             sortDirection: "asc",
         });
     }
+    const [formData, setFormData] = useState({
+        priority: "Low",
+        date: new Date().toISOString().split("T")[0],
+        id: 1,
+        status: "Active",
+        desc: "",
+        labels: "",
+        assignee: "",
+        title: "",
+        project: "",
+    });
     const [issueList, setIssueList] = useState(issueCards);
     const [filterValues, setFilterValues] = useState({
         search: "",
@@ -310,9 +367,10 @@ function App() {
                                     Id
                                 </option>
                                 <option value="date">Date</option>
+                                <option value="status">Status</option>
                                 <option value="priority">Priority</option>
                             </select>
-                            <select
+                            {/* <select
                                 onChange={(e) =>
                                     setFilterValues({
                                         ...filterValues,
@@ -327,7 +385,22 @@ function App() {
                                     ASC
                                 </option>
                                 <option value="desc">Desc</option>
-                            </select>
+                            </select> */}
+                            <button
+                                className="sortDirectionButton"
+                                id="sortDirectionButton"
+                                onClick={(e) => {
+                                    handleSortDirection(e);
+                                }}
+                                data-id={filterValues.sortDirection}
+                            >
+                                <img
+                                    src="./src/assets/arrow.svg"
+                                    width={25}
+                                    height={25}
+                                    alt=""
+                                />
+                            </button>
                         </div>
                         <button onClick={showFilter} className="filterBut">
                             <img
@@ -381,10 +454,16 @@ function App() {
                         </select>
                     </div>
                     <IssueModal
+                        formData={formData}
+                        setFormData={setFormData}
                         issueList={newData}
                         setIssueList={setIssueList}
                     />
-                    <List list={newData} />
+                    <List
+                        formData={formData}
+                        setFormData={setFormData}
+                        list={newData}
+                    />
                 </div>
             </main>
         </>
