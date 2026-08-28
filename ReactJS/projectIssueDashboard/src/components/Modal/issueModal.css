@@ -1,0 +1,24 @@
+.issueModal {
+    display: none;
+    position: absolute;
+    width: calc(100% - 250px);
+    height: calc(100% - 92px);
+    top: 100px;
+    right: 0;
+    background-color: rgba(0, 0, 0, 0.411);
+    backdrop-filter: blur(5px);
+    /* display: flex; */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+form input,
+select {
+    padding: 10px;
+    border-radius: 4px;
+}

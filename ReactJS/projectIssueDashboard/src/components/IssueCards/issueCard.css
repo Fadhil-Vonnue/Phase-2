@@ -19,9 +19,10 @@
     border: 1px solid rgba(251, 191, 36, 0.2);
 }
 .issueDesc {
+    text-align: left;
     border-top: 1px solid rgba(128, 128, 128, 0.397);
     display: flex;
-    justify-content: center;
+    /* justify-content: center; */
     align-items: center;
 }
 .issueRight {
