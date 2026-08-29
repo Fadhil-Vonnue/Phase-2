@@ -88,7 +88,51 @@
     background: none;
     border: none;
 } */
+@keyframes cardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
 
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.issueCard {
+    display: flex;
+    flex-direction: column;
+    width: 350px;
+    padding: 16px;
+
+    background-color: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    box-shadow:
+        0 4px 6px -1px rgba(0, 0, 0, 0.2),
+        0 2px 4px -1px rgba(0, 0, 0, 0.1);
+
+    animation: cardEnter 0.4s ease-out both;
+    animation-delay: calc(var(--i, 0) * 0.15s);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+/* @keyframes shakey-shakey {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0px);
+    }
+}
 .issueCard {
     display: flex;
     flex-direction: column;
@@ -100,11 +144,14 @@
     box-shadow:
         0 4px 6px -1px rgba(0, 0, 0, 0.2),
         0 2px 4px -1px rgba(0, 0, 0, 0.1);
+    animation: shakey-shakey 0.3s;
+    animation-delay: calc(var(--i, 0) * 1s);
+
     transition:
         transform 0.2s ease,
         box-shadow 0.2s ease,
         border-color 0.2s ease;
-}
+} */
 
 .issueCard:hover {
     transform: translateY(-2px);

@@ -32,15 +32,16 @@ export default function List({
 }) {
     if (list.length === 0)
         return <div className="issueContainer">No Issues available</div>;
-    const listItems = list.map((issue) => {
+    const listItems = list.map((issue, index) => {
         if (issue.status === "Active") {
             const date = new Date().getTime();
             const issueDate = new Date(issue.date).getTime();
             return (
                 <IssueCard
+                    style={{ "--i": index }}
+                    key={issue.id}
                     formData={formData}
                     setFormData={setFormData}
-                    key={issue.id}
                     priority={issue.priority}
                     id={issue.id}
                     status={issue.status}
@@ -57,9 +58,10 @@ export default function List({
         }
         return (
             <IssueCard
+                style={{ "--i": index }}
+                key={issue.id}
                 formData={formData}
                 setFormData={setFormData}
-                key={issue.id}
                 priority={issue.priority}
                 id={issue.id}
                 status={issue.status}

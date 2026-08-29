@@ -1,0 +1,53 @@
+.profilePage {
+    width: 100%;
+    height: 100%;
+    border-radius: 14px;
+    border: 1px solid grey;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+    border: 1px solid #292929;
+    padding: 20px 40px;
+}
+.profilePage h1 {
+    text-align: left;
+}
+.profilePage hr {
+    border: none;
+    border: 2px dashed rgba(128, 128, 128, 0.5);
+    height: 2px;
+    /* background-color: rgba(128, 128, 128, 0.5); */
+}
+.profileInfo {
+    margin: 20px 0;
+    width: 100%;
+    border-radius: 14px;
+    height: 50%;
+    border: 1px solid rgba(128, 128, 128, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.profileAvatar {
+    width: 40%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-right: 1px solid grey;
+}
+.profileImg {
+    border-radius: 50%;
+}
+.profileData {
+    width: 100%;
+}
+.avatarContainer {
+    padding: 10px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    background-color: grey;
+}
+.charamam {
+    width: 300px;
+    position: absolute;
+}
