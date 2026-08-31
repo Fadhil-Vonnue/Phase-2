@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "issues" ALTER COLUMN "date" SET DATA TYPE TEXT;
