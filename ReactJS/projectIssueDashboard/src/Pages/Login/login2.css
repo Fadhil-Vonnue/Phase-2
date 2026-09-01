@@ -1,0 +1,179 @@
+.bg {
+    width: 100%;
+    min-height: 90vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+.loginModal {
+    display: flex;
+    width: min(100%, 500px);
+    height: min(620px, 80vh);
+    min-height: 500px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: rgb(21, 22, 28);
+    border: 1px solid #292929;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+}
+
+.loginBox {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 50px;
+    box-sizing: border-box;
+}
+
+.loginBox h2 {
+    width: 70%;
+    margin: 0 0 18px;
+    color: #f1f1f1;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.loginForm {
+    display: flex;
+    flex-direction: column;
+    width: 70%;
+    gap: 8px;
+}
+
+.loginForm label {
+    margin-top: 8px;
+    color: #8b8b8b;
+    font-size: 13px;
+}
+
+.loginForm input[type="email"],
+.loginForm input[type="password"] {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    box-sizing: border-box;
+    border-radius: 7px;
+    border: 1px solid #303030;
+    outline: none;
+    color: #eeeeee;
+    font-size: 14px;
+}
+
+.loginForm input[type="email"]:focus,
+.loginForm input[type="password"]:focus {
+    border-color: #666666;
+}
+
+.loginBottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+    color: #777777;
+    font-size: 12px;
+}
+
+.loginBottom > div {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.loginBottom input[type="checkbox"] {
+    accent-color: #888888;
+}
+
+.loginBottom label {
+    margin: 0;
+}
+
+.accent {
+    color: #b5b5b5;
+}
+
+.forgotPassword {
+    cursor: pointer;
+}
+
+.forgotPassword:hover {
+    color: #eeeeee;
+}
+
+.loginForm input[type="submit"] {
+    width: 100%;
+    height: 43px;
+    margin-top: 18px;
+    border: 1px solid #3a3a3a;
+    border-radius: 7px;
+    background: #e5e5e5;
+    color: #111111;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.loginForm input[type="submit"]:hover {
+    background: #ffffff;
+}
+
+.loginSignUp {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    width: 70%;
+    margin-top: 14px;
+    color: #666666;
+    font-size: 12px;
+}
+
+.loginSignUp .accent {
+    color: #b5b5b5;
+    cursor: pointer;
+}
+
+.loginSignUp .accent:hover {
+    color: #ffffff;
+}
+
+@media (max-width: 500px) {
+    .bg {
+        padding: 12px;
+    }
+
+    .loginModal {
+        border-radius: 14px;
+    }
+
+    .loginBox {
+        padding: 30px 16px;
+    }
+
+    .loginBox h2 {
+        font-size: 26px;
+    }
+
+    .loginForm,
+    .loginBox h2,
+    .loginSignUp {
+        width: 100%;
+    }
+}
+.loginBox {
+    background:
+        linear-gradient(rgba(21, 22, 28, 0.7), rgba(21, 22, 28, 0.7)),
+        url("../../assets/smoke.png");
+
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}

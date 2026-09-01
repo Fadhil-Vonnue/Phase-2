@@ -4,7 +4,7 @@ function SideBar() {
     return (
         <>
             <div className="sideBar">
-                <SideLink params="home" />
+                <SideLink params="Login" />
                 <SideLink params="Projects" />
                 <SideLink params="Issues" />
                 <SideLink params="Profile" />

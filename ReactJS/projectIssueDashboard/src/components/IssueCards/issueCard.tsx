@@ -2,6 +2,7 @@ import "./issueCard.css";
 import { type IssueInput } from "../../types";
 import Badge from "../Badge/badge";
 function IssueCard({
+    style,
     priority,
     status,
     id,
@@ -15,6 +16,7 @@ function IssueCard({
     project,
     setFormData,
 }: {
+    style: Record<string, number>;
     formData: IssueInput;
     setFormData: (newIssue: IssueInput) => void;
     priority: string;
@@ -30,7 +32,12 @@ function IssueCard({
     duedate: string;
 }) {
     const list = labels.map((el) => {
-        if (el !== "") return <span className="label">{el}</span>;
+        if (el !== "")
+            return (
+                <span key={crypto.randomUUID()} className="label">
+                    {el}
+                </span>
+            );
     });
     function editHandler() {
         setFormData({
@@ -52,7 +59,7 @@ function IssueCard({
     }
     return (
         <>
-            <div className={`issueCard ${className}`}>
+            <div style={style} className={`issueCard ${className}`}>
                 <div className="issueTop">
                     <div className="issueLeft">
                         <div className="issueID">#{id}</div>

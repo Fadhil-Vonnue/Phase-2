@@ -1,12 +1,17 @@
 * {
     box-sizing: border-box;
 }
+#root {
+    min-height: 100vh;
+}
 main {
     display: flex;
     width: 100%;
+    min-height: 90vh;
 }
 .mainContent {
     width: 80%;
+    min-height: 100%;
     margin-right: auto;
     margin-left: auto;
     display: flex;

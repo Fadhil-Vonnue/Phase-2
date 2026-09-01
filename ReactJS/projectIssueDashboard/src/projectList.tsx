@@ -12,8 +12,9 @@ export default function ListProjects({
 }) {
     if (list.length === 0)
         return <div className="projectContainer">No Projects available</div>;
-    const listItems = list.map((project) => (
+    const listItems = list.map((project, index) => (
         <ProjectCard
+            style={{ "--i": index }}
             key={project.id}
             title={project.title}
             id={project.id}

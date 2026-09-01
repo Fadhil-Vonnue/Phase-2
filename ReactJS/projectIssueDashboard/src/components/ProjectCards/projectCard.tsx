@@ -5,7 +5,9 @@ function ProjectCard({
     status,
     id,
     desc,
+    style,
 }: {
+    style: Record<string, number>;
     title: string;
     status: string;
     id: number;
@@ -13,7 +15,7 @@ function ProjectCard({
 }) {
     return (
         <>
-            <div className="projectCard">
+            <div style={style} className="projectCard">
                 <div className="projectTop">
                     <div className="projectID">
                         <span className="red">#{id}:</span> {title}
