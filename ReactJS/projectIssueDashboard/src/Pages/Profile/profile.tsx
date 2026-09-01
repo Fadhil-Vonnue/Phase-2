@@ -9,11 +9,6 @@ function Profile() {
                     <div className="profileAvatar">
                         <div className="avatarContainer">
                             <img
-                                src="./src/assets/charamam.png"
-                                alt=""
-                                className="charamam"
-                            />
-                            <img
                                 width={200}
                                 src="https://ca.slack-edge.com/TDJC5NQJ3-U0B7RQ8FHPE-fdffba925417-192"
                                 alt=""
