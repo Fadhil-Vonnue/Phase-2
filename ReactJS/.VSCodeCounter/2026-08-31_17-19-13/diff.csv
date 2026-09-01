@@ -1,0 +1,62 @@
+"filename", "language", "HTML", "JSON", "PostCSS", "TypeScript JSX", "XML", "TypeScript", "Markdown", "JavaScript", "JSON with Comments", "comment", "blank", "total"
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/README.md", "Markdown", 0, 0, 0, 0, 0, 0, -60, 0, 0, 0, -16, -76
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/eslint.config.js", "JavaScript", 0, 0, 0, 0, 0, 0, 0, -21, 0, 0, -2, -23
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/index.html", "HTML", -13, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -14
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/package-lock.json", "JSON", 0, -4926, 0, 0, 0, 0, 0, 0, 0, 0, -1, -4927
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/package.json", "JSON", 0, -39, 0, 0, 0, 0, 0, 0, 0, 0, -1, -40
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/public/favicon.svg", "XML", 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, -1
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/public/icons.svg", "XML", 0, 0, 0, 0, -24, 0, 0, 0, 0, 0, -1, -25
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/App.css", "PostCSS", 0, 0, -165, 0, 0, 0, 0, 0, 0, -12, -2, -179
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/App.tsx", "TypeScript JSX", 0, 0, 0, -69, 0, 0, 0, 0, 0, -4, -5, -78
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/Pages/Issue/issue.tsx", "TypeScript JSX", 0, 0, 0, -65, 0, 0, 0, 0, 0, -1, -2, -68
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/Pages/Issues/issue.tsx", "TypeScript JSX", 0, 0, 0, -315, 0, 0, 0, 0, 0, -31, -4, -350
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/Pages/Login/login.css", "PostCSS", 0, 0, -65, 0, 0, 0, 0, 0, 0, -10, -1, -76
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/Pages/Login/login.tsx", "TypeScript JSX", 0, 0, 0, -43, 0, 0, 0, 0, 0, -2, -2, -47
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/Pages/Login/login2.css", "PostCSS", 0, 0, -153, 0, 0, 0, 0, 0, 0, 0, -27, -180
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/Pages/NotFound/NotFound.css", "PostCSS", 0, 0, -46, 0, 0, 0, 0, 0, 0, 0, -7, -53
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/Pages/NotFound/NotFound.tsx", "TypeScript JSX", 0, 0, 0, -17, 0, 0, 0, 0, 0, 0, -6, -23
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/Pages/Profile/profile.css", "PostCSS", 0, 0, -52, 0, 0, 0, 0, 0, 0, -1, -1, -54
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/Pages/Profile/profile.tsx", "TypeScript JSX", 0, 0, 0, -30, 0, 0, 0, 0, 0, 0, -2, -32
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/Pages/projects/project.tsx", "TypeScript JSX", 0, 0, 0, -27, 0, 0, 0, 0, 0, -67, -3, -97
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/assets/arrow.svg", "XML", 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, -1
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/assets/drawer.svg", "XML", 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, -1
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/assets/edit.svg", "XML", 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, -1
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/assets/fliter.svg", "XML", 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, -1
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/assets/high.svg", "XML", 0, 0, 0, 0, -2, 0, 0, 0, 0, -1, 0, -3
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/assets/home.svg", "XML", 0, 0, 0, 0, -3, 0, 0, 0, 0, 0, 0, -3
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/assets/low.svg", "XML", 0, 0, 0, 0, -4, 0, 0, 0, 0, -2, -1, -7
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/assets/medium.svg", "XML", 0, 0, 0, 0, -4, 0, 0, 0, 0, -2, -1, -7
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/assets/new.svg", "XML", 0, 0, 0, 0, -13, 0, 0, 0, 0, -1, -12, -26
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/assets/react.svg", "XML", 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, -1
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/assets/sort.svg", "XML", 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, -1
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/assets/vite.svg", "XML", 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, -1, -2
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/components/Avatar/avatar.css", "PostCSS", 0, 0, -7, 0, 0, 0, 0, 0, 0, 0, -1, -8
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/components/Avatar/avatar.tsx", "TypeScript JSX", 0, 0, 0, -15, 0, 0, 0, 0, 0, 0, -3, -18
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/components/Badge/badge.css", "PostCSS", 0, 0, -24, 0, 0, 0, 0, 0, 0, 0, -1, -25
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/components/Badge/badge.tsx", "TypeScript JSX", 0, 0, 0, -15, 0, 0, 0, 0, 0, 0, -2, -17
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/components/Header/header.css", "PostCSS", 0, 0, -12, 0, 0, 0, 0, 0, 0, 0, -1, -13
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/components/Header/header.tsx", "TypeScript JSX", 0, 0, 0, -15, 0, 0, 0, 0, 0, 0, -2, -17
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/components/IssueCards/issueCard.css", "PostCSS", 0, 0, -148, 0, 0, 0, 0, 0, 0, -119, -25, -292
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/components/IssueCards/issueCard.tsx", "TypeScript JSX", 0, 0, 0, -107, 0, 0, 0, 0, 0, -1, -2, -110
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/components/Loading/index.ts", "TypeScript", 0, 0, 0, 0, 0, -2, 0, 0, 0, 0, -2, -4
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/components/Loading/loading.css", "PostCSS", 0, 0, -27, 0, 0, 0, 0, 0, 0, 0, -4, -31
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/components/Loading/loading.tsx", "TypeScript JSX", 0, 0, 0, -9, 0, 0, 0, 0, 0, 0, -2, -11
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/components/Modal/issueModal.css", "PostCSS", 0, 0, -40, 0, 0, 0, 0, 0, 0, -1, -2, -43
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/components/Modal/issueModal.tsx", "TypeScript JSX", 0, 0, 0, -222, 0, 0, 0, 0, 0, -8, -8, -238
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/components/ProjectCards/projectCard.css", "PostCSS", 0, 0, -77, 0, 0, 0, 0, 0, 0, -38, -9, -124
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/components/ProjectCards/projectCard.tsx", "TypeScript JSX", 0, 0, 0, -33, 0, 0, 0, 0, 0, 0, -2, -35
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/components/SideLinks/sideLink.css", "PostCSS", 0, 0, -49, 0, 0, 0, 0, 0, 0, -21, -5, -75
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/components/SideLinks/sideLink.tsx", "TypeScript JSX", 0, 0, 0, -19, 0, 0, 0, 0, 0, -1, -2, -22
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/components/Sidebar/sidebar.css", "PostCSS", 0, 0, -6, 0, 0, 0, 0, 0, 0, -1, -1, -8
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/components/Sidebar/sidebar.tsx", "TypeScript JSX", 0, 0, 0, -15, 0, 0, 0, 0, 0, 0, -2, -17
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/index.css", "PostCSS", 0, 0, -67, 0, 0, 0, 0, 0, 0, -6, -11, -84
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/main.tsx", "TypeScript JSX", 0, 0, 0, -16, 0, 0, 0, 0, 0, -1, -2, -19
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/utils/MainLayout.tsx", "TypeScript JSX", 0, 0, 0, -13, 0, 0, 0, 0, 0, 0, -2, -15
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/utils/issueList.tsx", "TypeScript JSX", 0, 0, 0, -93, 0, 0, 0, 0, 0, 0, -1, -94
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/utils/projectList.tsx", "TypeScript JSX", 0, 0, 0, -29, 0, 0, 0, 0, 0, 0, -1, -30
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/utils/types.ts", "TypeScript", 0, 0, 0, 0, 0, -59, 0, 0, 0, -66, -1, -126
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/tsconfig.app.json", "JSON", 0, -22, 0, 0, 0, 0, 0, 0, 0, -2, -3, -27
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/tsconfig.json", "JSON with Comments", 0, 0, 0, 0, 0, 0, 0, 0, -7, 0, -1, -8
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/tsconfig.node.json", "JSON", 0, -19, 0, 0, 0, 0, 0, 0, 0, -2, -3, -24
+"/home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/vite.config.ts", "TypeScript", 0, 0, 0, 0, 0, -5, 0, 0, 0, -1, -2, -8
+"Total", "-", -13, -5006, -938, -1167, -58, -66, -60, -21, -7, -402, -202, -7940

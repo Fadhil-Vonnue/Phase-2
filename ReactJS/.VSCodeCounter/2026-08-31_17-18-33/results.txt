@@ -1,0 +1,143 @@
+Date : 2026-08-31 17:18:33
+Directory : /home/mohammad.fadhil/Desktop/Phase-2/ReactJS
+Total : 76 files,  11551 codes, 418 comments, 232 blanks, all 12201 lines
+
+Languages
++--------------------+------------+------------+------------+------------+------------+
+| language           | files      | code       | comment    | blank      | total      |
++--------------------+------------+------------+------------+------------+------------+
+| JSON               |          7 |      8,798 |          4 |         11 |      8,813 |
+| TypeScript JSX     |         20 |      1,167 |        116 |         55 |      1,338 |
+| PostCSS            |         15 |        938 |        209 |         98 |      1,245 |
+| TypeScript         |         11 |        447 |         69 |         20 |        536 |
+| Markdown           |          1 |         60 |          0 |         16 |         76 |
+| XML                |         14 |         58 |          6 |         16 |         80 |
+| MS SQL             |          4 |         30 |         14 |         11 |         55 |
+| JavaScript         |          1 |         21 |          0 |          2 |         23 |
+| JSON with Comments |          2 |         19 |          0 |          2 |         21 |
+| HTML               |          1 |         13 |          0 |          1 |         14 |
++--------------------+------------+------------+------------+------------+------------+
+
+Directories
++---------------------------------------------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| path                                                                                                                            | files      | code       | comment    | blank      | total      |
++---------------------------------------------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| .                                                                                                                               |         76 |     11,551 |        418 |        232 |     12,201 |
+| projectIssueDashboard-backend                                                                                                   |         16 |      4,215 |         16 |         30 |      4,261 |
+| projectIssueDashboard-backend (Files)                                                                                           |          8 |      3,911 |          2 |         12 |      3,925 |
+| projectIssueDashboard-backend/data                                                                                              |          3 |        267 |          0 |          3 |        270 |
+| projectIssueDashboard-backend/lib                                                                                               |          1 |          7 |          0 |          4 |         11 |
+| projectIssueDashboard-backend/prisma                                                                                            |          4 |         30 |         14 |         11 |         55 |
+| projectIssueDashboard-backend/prisma/migrations                                                                                 |          4 |         30 |         14 |         11 |         55 |
+| projectIssueDashboard-backend/prisma/migrations/20260831081938_init                                                             |          1 |          6 |          2 |          3 |         11 |
+| projectIssueDashboard-backend/prisma/migrations/20260831083251_init                                                             |          1 |         21 |          9 |          5 |         35 |
+| projectIssueDashboard-backend/prisma/migrations/20260831084259_init                                                             |          1 |          1 |          1 |          1 |          3 |
+| projectIssueDashboard-backend/prisma/migrations/20260831084338_init                                                             |          1 |          2 |          2 |          2 |          6 |
+| projectIssueDashboard-frontend                                                                                                  |         60 |      7,336 |        402 |        202 |      7,940 |
+| projectIssueDashboard-frontend (Files)                                                                                          |          9 |      5,112 |          5 |         30 |      5,147 |
+| projectIssueDashboard-frontend/public                                                                                           |          2 |         25 |          0 |          1 |         26 |
+| projectIssueDashboard-frontend/src                                                                                              |         49 |      2,199 |        397 |        171 |      2,767 |
+| projectIssueDashboard-frontend/src (Files)                                                                                      |          4 |        317 |         23 |         20 |        360 |
+| projectIssueDashboard-frontend/src/Pages                                                                                        |         10 |        813 |        112 |         55 |        980 |
+| projectIssueDashboard-frontend/src/Pages/Issue                                                                                  |          1 |         65 |          1 |          2 |         68 |
+| projectIssueDashboard-frontend/src/Pages/Issues                                                                                 |          1 |        315 |         31 |          4 |        350 |
+| projectIssueDashboard-frontend/src/Pages/Login                                                                                  |          3 |        261 |         12 |         30 |        303 |
+| projectIssueDashboard-frontend/src/Pages/NotFound                                                                               |          2 |         63 |          0 |         13 |         76 |
+| projectIssueDashboard-frontend/src/Pages/Profile                                                                                |          2 |         82 |          1 |          3 |         86 |
+| projectIssueDashboard-frontend/src/Pages/projects                                                                               |          1 |         27 |         67 |          3 |         97 |
+| projectIssueDashboard-frontend/src/assets                                                                                       |         12 |         33 |          6 |         15 |         54 |
+| projectIssueDashboard-frontend/src/components                                                                                   |         19 |        842 |        190 |         76 |      1,108 |
+| projectIssueDashboard-frontend/src/components/Avatar                                                                            |          2 |         22 |          0 |          4 |         26 |
+| projectIssueDashboard-frontend/src/components/Badge                                                                             |          2 |         39 |          0 |          3 |         42 |
+| projectIssueDashboard-frontend/src/components/Header                                                                            |          2 |         27 |          0 |          3 |         30 |
+| projectIssueDashboard-frontend/src/components/IssueCards                                                                        |          2 |        255 |        120 |         27 |        402 |
+| projectIssueDashboard-frontend/src/components/Loading                                                                           |          3 |         38 |          0 |          8 |         46 |
+| projectIssueDashboard-frontend/src/components/Modal                                                                             |          2 |        262 |          9 |         10 |        281 |
+| projectIssueDashboard-frontend/src/components/ProjectCards                                                                      |          2 |        110 |         38 |         11 |        159 |
+| projectIssueDashboard-frontend/src/components/SideLinks                                                                         |          2 |         68 |         22 |          7 |         97 |
+| projectIssueDashboard-frontend/src/components/Sidebar                                                                           |          2 |         21 |          1 |          3 |         25 |
+| projectIssueDashboard-frontend/src/utils                                                                                        |          4 |        194 |         66 |          5 |        265 |
++---------------------------------------------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+
+Files
++---------------------------------------------------------------------------------------------------------------------------------+--------------------+------------+------------+------------+------------+
+| filename                                                                                                                        | language           | code       | comment    | blank      | total      |
++---------------------------------------------------------------------------------------------------------------------------------+--------------------+------------+------------+------------+------------+
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-backend/data/issueList.ts                                   | TypeScript         |         69 |          0 |          1 |         70 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-backend/data/projectList.ts                                 | TypeScript         |         67 |          0 |          1 |         68 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-backend/data/seed.ts                                        | TypeScript         |        131 |          0 |          1 |        132 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-backend/issues.controller.ts                                | TypeScript         |         23 |          0 |          3 |         26 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-backend/lib/prisma.ts                                       | TypeScript         |          7 |          0 |          4 |         11 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-backend/package-lock.json                                   | JSON               |      3,704 |          0 |          1 |      3,705 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-backend/package.json                                        | JSON               |         29 |          0 |          1 |         30 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-backend/prisma/migrations/20260831081938_init/migration.sql | MS SQL             |          6 |          2 |          3 |         11 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-backend/prisma/migrations/20260831083251_init/migration.sql | MS SQL             |         21 |          9 |          5 |         35 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-backend/prisma/migrations/20260831084259_init/migration.sql | MS SQL             |          1 |          1 |          1 |          3 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-backend/prisma/migrations/20260831084338_init/migration.sql | MS SQL             |          2 |          2 |          2 |          6 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-backend/prisma7.config.ts                                   | TypeScript         |         11 |          2 |          2 |         15 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-backend/project.controller.ts                               | TypeScript         |          5 |          0 |          1 |          6 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-backend/server.ts                                           | TypeScript         |         68 |          0 |          2 |         70 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-backend/skills-lock.json                                    | JSON               |         59 |          0 |          1 |         60 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-backend/tsconfig.json                                       | JSON with Comments |         12 |          0 |          1 |         13 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/README.md                                          | Markdown           |         60 |          0 |         16 |         76 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/eslint.config.js                                   | JavaScript         |         21 |          0 |          2 |         23 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/index.html                                         | HTML               |         13 |          0 |          1 |         14 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/package-lock.json                                  | JSON               |      4,926 |          0 |          1 |      4,927 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/package.json                                       | JSON               |         39 |          0 |          1 |         40 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/public/favicon.svg                                 | XML                |          1 |          0 |          0 |          1 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/public/icons.svg                                   | XML                |         24 |          0 |          1 |         25 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/App.css                                        | PostCSS            |        165 |         12 |          2 |        179 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/App.tsx                                        | TypeScript JSX     |         69 |          4 |          5 |         78 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/Pages/Issue/issue.tsx                          | TypeScript JSX     |         65 |          1 |          2 |         68 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/Pages/Issues/issue.tsx                         | TypeScript JSX     |        315 |         31 |          4 |        350 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/Pages/Login/login.css                          | PostCSS            |         65 |         10 |          1 |         76 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/Pages/Login/login.tsx                          | TypeScript JSX     |         43 |          2 |          2 |         47 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/Pages/Login/login2.css                         | PostCSS            |        153 |          0 |         27 |        180 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/Pages/NotFound/NotFound.css                    | PostCSS            |         46 |          0 |          7 |         53 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/Pages/NotFound/NotFound.tsx                    | TypeScript JSX     |         17 |          0 |          6 |         23 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/Pages/Profile/profile.css                      | PostCSS            |         52 |          1 |          1 |         54 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/Pages/Profile/profile.tsx                      | TypeScript JSX     |         30 |          0 |          2 |         32 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/Pages/projects/project.tsx                     | TypeScript JSX     |         27 |         67 |          3 |         97 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/assets/arrow.svg                               | XML                |          1 |          0 |          0 |          1 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/assets/drawer.svg                              | XML                |          1 |          0 |          0 |          1 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/assets/edit.svg                                | XML                |          1 |          0 |          0 |          1 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/assets/fliter.svg                              | XML                |          1 |          0 |          0 |          1 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/assets/high.svg                                | XML                |          2 |          1 |          0 |          3 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/assets/home.svg                                | XML                |          3 |          0 |          0 |          3 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/assets/low.svg                                 | XML                |          4 |          2 |          1 |          7 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/assets/medium.svg                              | XML                |          4 |          2 |          1 |          7 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/assets/new.svg                                 | XML                |         13 |          1 |         12 |         26 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/assets/react.svg                               | XML                |          1 |          0 |          0 |          1 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/assets/sort.svg                                | XML                |          1 |          0 |          0 |          1 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/assets/vite.svg                                | XML                |          1 |          0 |          1 |          2 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/components/Avatar/avatar.css                   | PostCSS            |          7 |          0 |          1 |          8 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/components/Avatar/avatar.tsx                   | TypeScript JSX     |         15 |          0 |          3 |         18 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/components/Badge/badge.css                     | PostCSS            |         24 |          0 |          1 |         25 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/components/Badge/badge.tsx                     | TypeScript JSX     |         15 |          0 |          2 |         17 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/components/Header/header.css                   | PostCSS            |         12 |          0 |          1 |         13 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/components/Header/header.tsx                   | TypeScript JSX     |         15 |          0 |          2 |         17 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/components/IssueCards/issueCard.css            | PostCSS            |        148 |        119 |         25 |        292 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/components/IssueCards/issueCard.tsx            | TypeScript JSX     |        107 |          1 |          2 |        110 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/components/Loading/index.ts                    | TypeScript         |          2 |          0 |          2 |          4 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/components/Loading/loading.css                 | PostCSS            |         27 |          0 |          4 |         31 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/components/Loading/loading.tsx                 | TypeScript JSX     |          9 |          0 |          2 |         11 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/components/Modal/issueModal.css                | PostCSS            |         40 |          1 |          2 |         43 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/components/Modal/issueModal.tsx                | TypeScript JSX     |        222 |          8 |          8 |        238 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/components/ProjectCards/projectCard.css        | PostCSS            |         77 |         38 |          9 |        124 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/components/ProjectCards/projectCard.tsx        | TypeScript JSX     |         33 |          0 |          2 |         35 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/components/SideLinks/sideLink.css              | PostCSS            |         49 |         21 |          5 |         75 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/components/SideLinks/sideLink.tsx              | TypeScript JSX     |         19 |          1 |          2 |         22 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/components/Sidebar/sidebar.css                 | PostCSS            |          6 |          1 |          1 |          8 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/components/Sidebar/sidebar.tsx                 | TypeScript JSX     |         15 |          0 |          2 |         17 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/index.css                                      | PostCSS            |         67 |          6 |         11 |         84 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/main.tsx                                       | TypeScript JSX     |         16 |          1 |          2 |         19 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/utils/MainLayout.tsx                           | TypeScript JSX     |         13 |          0 |          2 |         15 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/utils/issueList.tsx                            | TypeScript JSX     |         93 |          0 |          1 |         94 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/utils/projectList.tsx                          | TypeScript JSX     |         29 |          0 |          1 |         30 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/src/utils/types.ts                                 | TypeScript         |         59 |         66 |          1 |        126 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/tsconfig.app.json                                  | JSON               |         22 |          2 |          3 |         27 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/tsconfig.json                                      | JSON with Comments |          7 |          0 |          1 |          8 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/tsconfig.node.json                                 | JSON               |         19 |          2 |          3 |         24 |
+| /home/mohammad.fadhil/Desktop/Phase-2/ReactJS/projectIssueDashboard-frontend/vite.config.ts                                     | TypeScript         |          5 |          1 |          2 |          8 |
+| Total                                                                                                                           |                    |     11,551 |        418 |        232 |     12,201 |
++---------------------------------------------------------------------------------------------------------------------------------+--------------------+------------+------------+------------+------------+

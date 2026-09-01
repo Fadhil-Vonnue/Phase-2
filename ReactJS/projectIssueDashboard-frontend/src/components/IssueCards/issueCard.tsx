@@ -1,6 +1,7 @@
 import "./issueCard.css";
 import { type IssueInput } from "../../utils/types";
 import Badge from "../Badge/badge";
+import { useNavigate } from "react-router";
 function IssueCard({
     style,
     priority,
@@ -31,6 +32,7 @@ function IssueCard({
     project: string;
     duedate: string;
 }) {
+    const navigate = useNavigate();
     const list = labels.map((el) => {
         if (el !== "")
             return (
@@ -39,6 +41,9 @@ function IssueCard({
                 </span>
             );
     });
+    function showIssue() {
+        navigate(`${id}`);
+    }
     function editHandler() {
         setFormData({
             priority,
@@ -59,7 +64,11 @@ function IssueCard({
     }
     return (
         <>
-            <div style={style} className={`issueCard ${className}`}>
+            <div
+                style={style}
+                onClick={showIssue}
+                className={`issueCard ${className}`}
+            >
                 <div className="issueTop">
                     <div className="issueLeft">
                         <div className="issueID">#{id}</div>
