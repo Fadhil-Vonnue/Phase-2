@@ -1,21 +1,38 @@
 import ProjectCard from "../components/ProjectCards/projectCard";
 import Loading from "../components/Loading";
 export default function ListProjects({
-    isLoading,
-    list,
+    projectState,
+    loadPages,
 }: {
-    isLoading: boolean;
-    list: {
-        title: string;
-        status: string;
-        id: number;
-        desc: string;
-    }[];
+    loadPages: () => void;
+    projectState: {
+        isError: boolean;
+        isLoading: boolean;
+        projectCards: {
+            title: string;
+            status: string;
+            id: number;
+            desc: string;
+        }[];
+    };
 }) {
-    if (isLoading) return <Loading />;
-    if (list.length === 0)
+    if (projectState.isLoading) return <Loading />;
+    if (projectState.isError)
+        return (
+            <>
+                <div>Error occured while fetching</div>
+                <button
+                    onClick={() => {
+                        loadPages();
+                    }}
+                >
+                    Retry
+                </button>
+            </>
+        );
+    if (projectState.projectCards.length === 0)
         return <div className="projectContainer">No Projects available</div>;
-    const listItems = list.map((project, index) => (
+    const listItems = projectState.projectCards.map((project, index) => (
         <ProjectCard
             style={{ "--i": index }}
             key={project.id}

@@ -7,17 +7,23 @@ import { type Issue, type IssueInput } from "../../utils/types";
 type IssueErrors = Partial<
     Record<keyof z.infer<typeof IssueZod>, { errors: string[] }>
 >;
-
+type ProjectState = {
+    issueList: Issue[];
+    isLoading: boolean;
+    isError: boolean;
+};
 function IssueModal({
+    projectState,
     formData,
     setFormData,
     issueList,
-    setIssueList,
+    setProjectState,
 }: {
+    projectState: ProjectState;
+    setProjectState: (projectState: ProjectState) => void;
     formData: IssueInput;
     setFormData: (newIssue: IssueInput) => void;
     issueList: Issue[];
-    setIssueList: (newIssue: Issue[]) => void;
 }) {
     function closeModal() {
         const modal = document.querySelector(".issueModal") as HTMLElement;
@@ -91,7 +97,7 @@ function IssueModal({
 
             const newList = structuredClone(issueList);
             newList.push(newIssue);
-            setIssueList(newList);
+            setProjectState({ ...projectState, issueList: newList });
         } else {
             const newList = issueList.map((el) => {
                 if (el.id === formData.id) {
@@ -101,7 +107,7 @@ function IssueModal({
             });
 
             setFormData({ ...formData, edit: false });
-            setIssueList(newList);
+            setProjectState({ ...projectState, issueList: newList });
         }
         closeModal();
         setErrorObject({});
@@ -124,14 +130,6 @@ function IssueModal({
                 </button>
                 <div className="issueForm">
                     <form onSubmit={submitForm}>
-                        {/* <label htmlFor="id">Project ID</label>
-                    <input
-                        value={formData.id}
-                        type="number"
-                        name="id"
-                        id="issue-id"
-                        onChange={formHandle}
-                    /> */}
                         <label htmlFor="issue-title">Title</label>
                         <input
                             value={formData.title}

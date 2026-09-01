@@ -8,35 +8,41 @@ import NotFound from "./Pages/NotFound/NotFound";
 import Login from "./Pages/Login/login";
 import Profile from "./Pages/Profile/profile";
 // import { issueCards } from "./utils/types";
-import { useState, useEffect } from "react";
 import Issue1 from "./Pages/Issue/issue";
-import { type Issue } from "./utils/types";
+import { useIssues } from "./Pages/Issues/useIssues";
+import useDocumentTitle from "./utils/useDocumentTitle";
 
 function App() {
-    const [issueList, setIssueList] = useState<Issue[]>([]);
-    const [isLoading, setLoading] = useState(true);
-    const [isError, setError] = useState(false);
-    function loadPages() {
-        fetch("http://localhost:3000/issues")
-            .then((res) => {
-                if (!res.ok) {
-                    setError(true);
-                }
-                return res.json();
-            })
-            .then((data) => {
-                setError(false);
-                setIssueList(data);
-            })
-            .catch(() => setError(true))
-            .finally(() => {
-                setLoading(false);
-            });
-    }
-    useEffect(() => {
-        loadPages();
-    }, []);
-
+    // const [issueList, setIssueList] = useState<Issue[]>([]);
+    // const [isLoading, setLoading] = useState(true);
+    // const [isError, setError] = useState(false);
+    // function loadIssues() {
+    //     setLoading(true);
+    //     setError(false);
+    //     fetchData();
+    // }
+    // function fetchData() {
+    //     fetch("http://localhost:3000/issues")
+    //         .then((res) => {
+    //             if (!res.ok) {
+    //                 setError(true);
+    //             }
+    //             return res.json();
+    //         })
+    //         .then((data) => {
+    //             setError(false);
+    //             setIssueList(data);
+    //         })
+    //         .catch(() => setError(true))
+    //         .finally(() => {
+    //             setLoading(false);
+    //         });
+    // }
+    // useEffect(() => {
+    //     fetchData();
+    // }, []);
+    const { projectState, loadIssues, setProjectState } = useIssues();
+    useDocumentTitle("Home Page");
     return (
         <>
             <Header />
@@ -44,19 +50,16 @@ function App() {
                 <Routes>
                     {/* <SideBar />
                     <div className="mainContent"> */}
-                    <Route element={<MainLayout />}>
+                    <Route path="/" element={<MainLayout />}>
                         <Route path="projects" element={<Projects />} />
                         <Route path="issues">
                             <Route
                                 index
                                 element={
                                     <Issues
-                                        loadPages={loadPages}
-                                        setLoading={setLoading}
-                                        isError={isError}
-                                        isLoading={isLoading}
-                                        issueList={issueList}
-                                        setIssueList={setIssueList}
+                                        loadIssues={loadIssues}
+                                        projectState={projectState}
+                                        setProjectState={setProjectState}
                                     />
                                 }
                             />

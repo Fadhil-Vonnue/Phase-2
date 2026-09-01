@@ -1,3 +1,4 @@
+import useDocumentTitle from "../../utils/useDocumentTitle";
 import "./login2.css";
 import { useNavigate } from "react-router";
 function Login() {
@@ -6,6 +7,7 @@ function Login() {
         e.preventDefault();
         navigate("/projects");
     }
+    useDocumentTitle("Login Page");
     return (
         <>
             <div className="bg">

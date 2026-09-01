@@ -1,18 +1,9 @@
-import { useParams } from "react-router";
-import { type Issue } from "../../utils/types";
 import Badge from "../../components/Badge/badge";
-import { useEffect, useState } from "react";
+import useDocumentTitle from "../../utils/useDocumentTitle";
+import { useIssue } from "./useIssue";
 function Issue1() {
-    const { id } = useParams();
-    const [issue, setIssue] = useState<Issue | null>(null);
-    useEffect(() => {
-        fetch(`http://localhost:3000/issues/${id}`)
-            .then((res) => res.json())
-            .then((data) => {
-                setIssue(data);
-            })
-            .catch((err) => console.log(err));
-    }, [id]);
+    const { issue, id } = useIssue();
+    useDocumentTitle(`Issue ${id}`);
     if (!issue) {
         return <h1>Issue not found</h1>;
     }
@@ -28,14 +19,14 @@ function Issue1() {
     const issueDate = new Date(issue.date).getTime();
     return (
         <>
-            <div className={`issueCard `}>
+            <div className={`issueCard detail `}>
                 <div className="issueTop">
                     <div className="issueLeft">
                         <div className="issueID">#{id}</div>
                         <div className="issuePriority">
                             <img
                                 className="prioritySvg"
-                                src={`./src/assets/${issue.priority.toLowerCase()}.svg`}
+                                src={`../../src/assets/${issue.priority.toLowerCase()}.svg`}
                                 alt=""
                             />
                         </div>
@@ -44,7 +35,6 @@ function Issue1() {
                         {(date > issueDate ? "overdue" : "") === "" ? (
                             ""
                         ) : (
-                            // <div className="overdue">Overdue</div>
                             <Badge className="High" badgeName="Overdue" />
                         )}
                         <Badge

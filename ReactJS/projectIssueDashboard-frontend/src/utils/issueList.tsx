@@ -1,19 +1,21 @@
 import IssueCard from "../components/IssueCards/issueCard";
 import { type IssueInput } from "./types";
 import Loading from "../components/Loading";
+import { type Issue } from "./types";
+type ProjectState = {
+    issueList: Issue[];
+    isLoading: boolean;
+    isError: boolean;
+};
 export default function List({
-    setLoading,
-    loadPages,
-    isError,
-    isLoading,
+    loadIssues,
     list,
     formData,
     setFormData,
+    projectState,
 }: {
-    setLoading: (arg: boolean) => void;
-    loadPages: () => void;
-    isError: boolean;
-    isLoading: boolean;
+    projectState: ProjectState;
+    loadIssues: () => void;
     formData: IssueInput;
     setFormData: (newIssue: IssueInput) => void;
     list: {
@@ -28,15 +30,14 @@ export default function List({
         project: string;
     }[];
 }) {
-    if (isLoading) return <Loading />;
-    if (isError)
+    if (projectState.isLoading) return <Loading />;
+    if (projectState.isError)
         return (
             <>
                 <div>Error occured while fetching</div>
                 <button
                     onClick={() => {
-                        setLoading(true);
-                        loadPages();
+                        loadIssues();
                     }}
                 >
                     Retry

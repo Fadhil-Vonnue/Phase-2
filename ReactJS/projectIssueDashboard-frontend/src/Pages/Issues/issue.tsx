@@ -2,23 +2,26 @@ import { type Issue } from "../../utils/types";
 import List from "../../utils/issueList";
 import IssueModal from "../../components/Modal/issueModal";
 import { useState } from "react";
+import useDebounce from "./useDebounce";
+import useDocumentTitle from "../../utils/useDocumentTitle";
+// import { useEffect } from "react";
 // import { Route, Routes } from "react-router";
 // import Issue1 from "../Issue/issue";
 // import { issueCards } from "../../types";
-function Issues({
-    loadPages,
-    setLoading,
-    isError,
-    isLoading,
-    issueList,
-    setIssueList,
-}: {
-    loadPages: () => void;
-    setLoading: (arg: boolean) => void;
-    isError: boolean;
-    isLoading: boolean;
+type ProjectState = {
     issueList: Issue[];
-    setIssueList: (issueList: Issue[]) => void;
+    isLoading: boolean;
+    isError: boolean;
+};
+function Issues({
+    loadIssues,
+    projectState,
+    setProjectState,
+}: {
+    loadIssues: () => void;
+    projectState: ProjectState;
+
+    setProjectState: (projectState: ProjectState) => void;
 }) {
     function showModal() {
         const modal = document.querySelector(".issueModal") as HTMLElement;
@@ -30,21 +33,11 @@ function Issues({
         const accord = document.querySelector(".addIssue") as HTMLElement;
         accord!.classList.toggle("flex");
     }
-    // function handleSearch(e: React.MouseEvent<HTMLButtonElement>) {
-    //     const search = document.querySelector(
-    //         ".searchbox input"
-    //     ) as HTMLInputElement;
-    //     const searchVal = search!.value;
-    //     const data = issueList.filter((el) => {
-    //         if (el.desc.toLowerCase().includes(searchVal.toLowerCase()))
-    //             return true;
-    //         return false;
-    //     });
-    //     setFilterValues(data);
-    // }
-    function filterIssue() {
-        const searchVal = filterValues.search;
-        const data = issueList.filter((el) => {
+
+    function filterIssue(search: string) {
+        const searchVal = search;
+
+        const data = projectState.issueList.filter((el) => {
             if (el.desc.toLowerCase().includes(searchVal.toLowerCase()))
                 if (
                     (el.priority === filterValues.priority ||
@@ -169,7 +162,10 @@ function Issues({
         sortField: "id",
         sortDirection: "asc",
     });
-    const newData = filterIssue();
+    useDocumentTitle("Issues Page");
+    const debouncedSearchTerm = useDebounce(filterValues.search, 1000);
+
+    const newData = filterIssue(debouncedSearchTerm);
     return (
         <>
             <div className="issueHeader">
@@ -246,22 +242,7 @@ function Issues({
                         <option value="status">Status</option>
                         <option value="priority">Priority</option>
                     </select>
-                    {/* <select
-                                onChange={(e) =>
-                                    setFilterValues({
-                                        ...filterValues,
-                                        sortDirection: e.target.value,
-                                    })
-                                }
-                                value={filterValues.sortDirection}
-                                name="sortDirection"
-                                id="sortDirection"
-                            >
-                                <option value="asc" selected>
-                                    ASC
-                                </option>
-                                <option value="desc">Desc</option>
-                            </select> */}
+
                     <button
                         className="sortDirectionButton"
                         id="sortDirectionButton"
@@ -331,13 +312,12 @@ function Issues({
                 formData={formData}
                 setFormData={setFormData}
                 issueList={newData}
-                setIssueList={setIssueList}
+                setProjectState={setProjectState}
+                projectState={projectState}
             />
             <List
-                setLoading={setLoading}
-                loadPages={loadPages}
-                isError={isError}
-                isLoading={isLoading}
+                loadIssues={loadIssues}
+                projectState={projectState}
                 formData={formData}
                 setFormData={setFormData}
                 list={newData}

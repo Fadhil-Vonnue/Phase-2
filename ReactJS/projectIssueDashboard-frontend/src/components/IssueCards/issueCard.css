@@ -164,6 +164,9 @@
 .issueCard.completed {
     border-color: rgba(34, 197, 94, 0.4);
 }
+.issueCard.detail {
+    width: 100%;
+}
 
 .issueCard.completed:hover {
     border-color: rgba(34, 197, 94, 0.8);
