@@ -23,9 +23,13 @@ export function useIssues() {
         fetchData();
     }
     function fetchData() {
-
-
-        fetch("http://localhost:3000/issues")
+        const token =
+            sessionStorage.getItem("token") || localStorage.getItem("token");
+        fetch("http://localhost:3000/issues", {
+            headers: {
+                Authorization: `Bearer ${token}`,
+            },
+        })
             .then((res) => {
                 if (!res.ok) {
                     throw new Error("Network response was not ok");

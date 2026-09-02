@@ -1,7 +1,9 @@
 import useDocumentTitle from "../../utils/useDocumentTitle";
 import "./profile.css";
-
+import { useContext } from "react";
+import { AuthContext } from "../../AuthContext";
 function Profile() {
+    const userData = useContext(AuthContext);
     useDocumentTitle("Profile Page");
     return (
         <>
@@ -14,45 +16,46 @@ function Profile() {
                         <div className="avatarContainer">
                             <img
                                 width={200}
-                                src="https://ca.slack-edge.com/TDJC5NQJ3-U0B7RQ8FHPE-fdffba925417-192"
-                                alt="Profile"
+                                src={userData?.userData?.avatar}
                                 className="profileImg"
                             />
                         </div>
                     </div>
 
                     <div className="profileData">
-                        <h2>Benison Abraham</h2>
-                        <p className="profileRole">Frontend Developer</p>
+                        <h2>{userData?.userData?.name}</h2>
+                        <p className="profileRole">
+                            {userData?.userData?.role}
+                        </p>
 
                         <div className="profileDetails">
                             <div>
                                 <span>Name</span>
-                                <p>Benison Abraham</p>
+                                <p>{userData?.userData?.name}</p>
                             </div>
 
                             <div>
                                 <span>Email</span>
-                                <p>beniston@gmeail.com</p>
+                                <p>{userData?.userData?.email}</p>
                             </div>
 
                             <div>
                                 <span>Phone</span>
-                                <p>+91 98124 43223</p>
+                                <p>{userData?.userData?.phone}</p>
                             </div>
 
                             <div>
                                 <span>Location</span>
-                                <p>Kozhikode, Kerala</p>
+                                <p>{userData?.userData?.location}</p>
                             </div>
 
                             <div>
                                 <span>Joined</span>
-                                <p>June 2026</p>
+                                <p>{userData?.userData?.location}</p>
                             </div>
 
                             <div>
-                                <span>Department</span>
+                                <span>{userData?.userData?.department}</span>
                                 <p>Trainee</p>
                             </div>
                         </div>

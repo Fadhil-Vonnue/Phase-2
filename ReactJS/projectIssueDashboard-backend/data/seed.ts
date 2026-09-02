@@ -59,6 +59,27 @@ async function seedData() {
             },
         ],
     });
+    await prisma.users.createMany({
+        data: [
+            {
+                email: "max@gmail.com",
+                password: "password",
+                name: "Max",
+                avatar: "https://www.gravatar.com/avatar/2c7d99fe281ecd3bcd65ab915bac6dd5?s=50",
+            },
+            {
+                email: "rahul.menon@gmail.com",
+                name: "Rahul Menon",
+                password: "password",
+                role: "Backend Developer",
+                phone: "+91 98765 43210",
+                location: "Kochi, Kerala",
+                joined: new Date("2026-05-20"),
+                department: "Engineering",
+                avatar: "https://i.pravatar.cc/250?u=mail@ashallendesign.co.uk",
+            },
+        ],
+    });
     await prisma.projects.createMany({
         data: [
             {

@@ -1,11 +1,14 @@
+import { AuthContext } from "../../AuthContext";
 import "./avatar.css";
-
+import { useContext } from "react";
 function Avatar() {
+    const userData = useContext(AuthContext);
     return (
         <>
             <div className="avatarDiv">
                 <img
-                    src="https://www.gravatar.com/avatar/2c7d99fe281ecd3bcd65ab915bac6dd5?s=50"
+                    width={50}
+                    src={userData?.userData?.avatar}
                     alt=""
                     className="avatar"
                 />
