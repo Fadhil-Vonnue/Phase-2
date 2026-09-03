@@ -2,6 +2,7 @@ import "./issueCard.css";
 import { type IssueInput } from "../../utils/types";
 import Badge from "../Badge/badge";
 import { useNavigate } from "react-router";
+
 function IssueCard({
     style,
     priority,

@@ -13,7 +13,7 @@ type UserData = {
 
 type AuthContextType = {
     userData: UserData | null;
-    login: (token: string, rememberMe?: boolean) => void;
+    login: (token: string, userData: UserData, rememberMe?: boolean) => void;
     logout: () => void;
     isLoading: boolean;
 };

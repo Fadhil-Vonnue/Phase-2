@@ -187,7 +187,7 @@ function IssueModal({
                                 {errorObject.priority.errors[0]}
                             </span>
                         )}
-                        <label htmlFor="desc">Description</label>
+                        <label htmlFor="issue-desc">Description</label>
                         <textarea
                             value={formData.desc}
                             name="desc"
@@ -211,7 +211,7 @@ function IssueModal({
                                 {errorObject.labels.errors[0]}
                             </span>
                         )}
-                        <label htmlFor="date">Due Date</label>
+                        <label htmlFor="issue-date">Due Date</label>
                         <input
                             value={formData.date}
                             type="date"

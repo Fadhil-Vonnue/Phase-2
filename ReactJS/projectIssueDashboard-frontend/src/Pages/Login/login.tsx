@@ -30,7 +30,8 @@ function Login() {
         });
         console.log(result);
         const body = await result.json();
-        if (body.token) context?.login(body.token, formValues.rememberMe);
+        if (body.token && body.userData)
+            context?.login(body.token, body.userData, formValues.rememberMe);
         if (result.status !== 200) {
             navigate("/login");
             return;
