@@ -29,7 +29,13 @@ export function useProjects() {
     }
 
     function fetchData() {
-        fetch(`${import.meta.env.VITE_URL}/projects`)
+        const token = sessionStorage.getItem("token");
+        console.log(token);
+        fetch(`${import.meta.env.VITE_URL}/projects`, {
+            headers: {
+                Authorization: `Bearer ${token}`,
+            },
+        })
             .then((res) => {
                 if (!res.ok) {
                     throw new Error("Failed to fetch projects");

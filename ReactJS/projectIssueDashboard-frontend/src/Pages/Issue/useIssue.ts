@@ -6,7 +6,12 @@ export function useIssue() {
     const { id } = useParams();
     const [issue, setIssue] = useState<Issue | null>(null);
     useEffect(() => {
-        fetch(`http://localhost:3000/issues/${id}`)
+        const token = sessionStorage.getItem("token");
+        fetch(`http://localhost:3000/issues/${id}`, {
+            headers: {
+                Authorization: `Bearer ${token}`,
+            },
+        })
             .then((res) => res.json())
             .then((data) => {
                 setIssue(data);

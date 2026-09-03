@@ -31,3 +31,16 @@ model issues{
   edit Boolean? 
   project String
 }
+model users{
+  id   Int    @id @default(autoincrement())
+  password String
+  email String @unique
+  name String
+  role       String?
+  phone      String?
+  location   String?
+  joined     DateTime?
+  department String?
+  avatar     String?
+
+}

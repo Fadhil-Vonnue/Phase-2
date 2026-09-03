@@ -7,41 +7,10 @@ import MainLayout from "./utils/MainLayout";
 import NotFound from "./Pages/NotFound/NotFound";
 import Login from "./Pages/Login/login";
 import Profile from "./Pages/Profile/profile";
-// import { issueCards } from "./utils/types";
 import Issue1 from "./Pages/Issue/issue";
-import { useIssues } from "./Pages/Issues/useIssues";
 import useDocumentTitle from "./utils/useDocumentTitle";
-
+import ProtectedRoute from "./protectedRoute";
 function App() {
-    // const [issueList, setIssueList] = useState<Issue[]>([]);
-    // const [isLoading, setLoading] = useState(true);
-    // const [isError, setError] = useState(false);
-    // function loadIssues() {
-    //     setLoading(true);
-    //     setError(false);
-    //     fetchData();
-    // }
-    // function fetchData() {
-    //     fetch("http://localhost:3000/issues")
-    //         .then((res) => {
-    //             if (!res.ok) {
-    //                 setError(true);
-    //             }
-    //             return res.json();
-    //         })
-    //         .then((data) => {
-    //             setError(false);
-    //             setIssueList(data);
-    //         })
-    //         .catch(() => setError(true))
-    //         .finally(() => {
-    //             setLoading(false);
-    //         });
-    // }
-    // useEffect(() => {
-    //     fetchData();
-    // }, []);
-    const { projectState, loadIssues, setProjectState } = useIssues();
     useDocumentTitle("Home Page");
     return (
         <>
@@ -51,24 +20,17 @@ function App() {
                     {/* <SideBar />
                     <div className="mainContent"> */}
                     <Route path="/" element={<MainLayout />}>
-                        <Route path="projects" element={<Projects />} />
-                        <Route path="issues">
-                            <Route
-                                index
-                                element={
-                                    <Issues
-                                        loadIssues={loadIssues}
-                                        projectState={projectState}
-                                        setProjectState={setProjectState}
-                                    />
-                                }
-                            />
-                            <Route path=":id" element={<Issue1 />} />
-                        </Route>
+                        <Route path="login" element={<Login />} />
 
-                        <Route path="profile" element={<Profile />} />
+                        <Route path="/" element={<ProtectedRoute />}>
+                            <Route path="projects" element={<Projects />} />
+                            <Route path="issues">
+                                <Route index element={<Issues />} />
+                                <Route path=":id" element={<Issue1 />} />
+                            </Route>
+                            <Route path="profile" element={<Profile />} />
+                        </Route>
                     </Route>
-                    <Route path="login" element={<Login />} />
                     <Route path="*" element={<NotFound />} />
                     {/* </div> */}
                 </Routes>

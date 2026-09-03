@@ -19,7 +19,6 @@ export async function createIssue(data: Issue) {
         });
         return issues;
     } catch (err) {
-        console.log("INSIDE CATCH",err);
         return null;
     }
 }

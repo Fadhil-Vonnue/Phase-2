@@ -1,28 +1,21 @@
-import { type Issue } from "../../utils/types";
 import List from "../../utils/issueList";
 import IssueModal from "../../components/Modal/issueModal";
 import { useState } from "react";
 import useDebounce from "./useDebounce";
 import useDocumentTitle from "../../utils/useDocumentTitle";
+import { useIssues } from "../Issues/useIssues";
 // import { useEffect } from "react";
 // import { Route, Routes } from "react-router";
 // import Issue1 from "../Issue/issue";
 // import { issueCards } from "../../types";
-type ProjectState = {
-    issueList: Issue[];
-    isLoading: boolean;
-    isError: boolean;
-};
-function Issues({
-    loadIssues,
-    projectState,
-    setProjectState,
-}: {
-    loadIssues: () => void;
-    projectState: ProjectState;
+// type ProjectState = {
+//     issueList: Issue[];
+//     isLoading: boolean;
+//     isError: boolean;
+// };
 
-    setProjectState: (projectState: ProjectState) => void;
-}) {
+function Issues() {
+    const { projectState, loadIssues, setProjectState } = useIssues();
     function showModal() {
         const modal = document.querySelector(".issueModal") as HTMLElement;
         modal!.style.display = "flex";

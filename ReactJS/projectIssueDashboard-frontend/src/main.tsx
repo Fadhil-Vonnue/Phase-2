@@ -9,10 +9,13 @@ const root = document.getElementById("root");
 if (!root) {
     throw new Error("Root element not found");
 }
+import AuthProvider from "./AuthProvider.tsx";
 ReactDOM.createRoot(root).render(
     <StrictMode>
         <BrowserRouter>
-            <App />
+            <AuthProvider>
+                <App />
+            </AuthProvider>
         </BrowserRouter>
     </StrictMode>
 );
