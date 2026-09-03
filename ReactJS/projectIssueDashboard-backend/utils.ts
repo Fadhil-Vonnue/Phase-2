@@ -18,9 +18,11 @@ export async function validateUser(data: { email: string; password: string }) {
         console.log(match, res.password, data.password);
         if (match && id && name && email) {
             const token = await generateJWT({ id, name, email });
+            const { password, ...userData } = res;
+
             return {
                 status: 200,
-                send: { message: "Login successful", token },
+                send: { message: "Login successful", token, userData },
             };
         } else {
             return { status: 403, send: { message: "Password doesnt match" } };
