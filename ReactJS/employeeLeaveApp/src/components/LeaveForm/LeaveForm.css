@@ -1,0 +1,101 @@
+.leaveFormImg {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.leaveForm {
+    min-width: 320px;
+    flex-shrink: 1;
+    display: flex;
+    flex-direction: column;
+}
+.leaveFormHeader {
+    flex-shrink: 1;
+    display: flex;
+    gap: 12px;
+    padding: 20px 24px;
+    background: linear-gradient(90deg, #4f39f6 0%, #432dd7 100%);
+    border-bottom: 1px solid #2e303a;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+}
+.leaveFormHeaderText {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    font-size: 12px;
+    line-height: 16px;
+}
+.leaveFormHeaderText div:first-child {
+    font-size: 14px;
+    color: white;
+}
+#leaveForm {
+    flex-shrink: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.inputFields {
+    flex-shrink: 1;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    font-size: 12px;
+    gap: 8px;
+}
+.inputFields label {
+    color: white;
+}
+.inputField {
+    flex-shrink: 1;
+    display: flex;
+    flex-grow: 1;
+    flex-direction: column;
+}
+.inputField label {
+    color: var(--text);
+}
+.flex {
+    display: flex;
+    gap: 28px;
+    width: 100%;
+}
+
+.inputField {
+    min-width: 0;
+    flex: 1;
+}
+input,
+select,
+textarea {
+    flex-shrink: 1;
+    padding: 10px;
+    border-radius: 12px;
+    border: none;
+    background-color: rgb(25, 26, 33);
+}
+.mainLeaveForm {
+    flex-shrink: 1;
+    padding: 24px;
+    background-color: rgb(31, 33, 41);
+    border-bottom-left-radius: 16px;
+    border-bottom-right-radius: 16px;
+}
+textarea {
+    min-height: 120px;
+}
+input[type="submit"] {
+    margin-top: 8px;
+    background-color: var(--accent);
+    padding: 12px;
+}
+.formInfo {
+    font-size: 14px;
+}
+@media (width<=1280px) {
+    .flex {
+        flex-direction: column;
+        gap: 12px;
+    }
+}

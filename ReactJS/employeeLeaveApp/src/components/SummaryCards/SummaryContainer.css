@@ -1,0 +1,13 @@
+.summaryContainer {
+    display: flex;
+    width: 100%;
+    /* gap: 16px; */
+    justify-content: space-between;
+    max-width: 972px;
+    flex-wrap: wrap;
+}
+@media (width<=700px) {
+    .summaryContainer {
+        gap: 16px;
+    }
+}

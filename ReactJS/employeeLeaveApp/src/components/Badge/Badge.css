@@ -1,0 +1,46 @@
+.badge {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 4px 10px;
+    gap: 6px;
+    border-radius: 3.35544e7px;
+}
+.badge.approved {
+    background: rgba(6, 78, 59, 0.3);
+    border: 1px solid rgba(52, 211, 153, 0.3);
+}
+.badge.rejected {
+    background: rgba(127, 29, 29, 0.3);
+    border: 1px solid rgba(251, 113, 133, 0.3);
+}
+.badge.pending {
+    background: rgba(120, 53, 15, 0.3);
+    border: 1px solid rgba(251, 191, 36, 0.3);
+}
+.badgeDot {
+    width: 6px;
+    height: 6px;
+    border-radius: 3.35544e7px;
+}
+.approved .badgeDot {
+    background: #34d399;
+}
+.rejected .badgeDot {
+    background: #fb7185;
+}
+.pending .badgeDot {
+    background: #fbbf24;
+}
+.pending span {
+    color: #fbbf24;
+}
+.rejected span {
+    color: #fb7185;
+}
+.badge span {
+    line-height: 14px;
+}
+.approved span {
+    color: #34d399;
+}

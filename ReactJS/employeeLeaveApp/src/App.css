@@ -1,0 +1,40 @@
+.mainContent {
+    width: 100%;
+    padding: 32px;
+    gap: 32px;
+    display: flex;
+    flex-direction: column;
+}
+.mainContainer {
+    display: flex;
+    gap: 12px;
+}
+.heroTitle {
+    width: 100%;
+    text-align: left;
+}
+.heroTitle :first-child {
+    font-size: 24px;
+    line-height: 32px;
+    color: white;
+}
+.heroTitle :last-child {
+    font-size: 14px;
+    line-height: 20px;
+}
+.rightContent {
+    flex: 1 1 0;
+}
+.leftContent {
+    max-width: 972px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+@media (width<=1024px) {
+    .mainContainer {
+        flex-direction: column-reverse;
+        gap: 12px;
+    }
+}

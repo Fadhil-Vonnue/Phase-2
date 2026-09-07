@@ -1,0 +1,25 @@
+.leaveCard {
+    display: flex;
+    padding: 16px 20px;
+    font-size: 12px;
+    border-bottom: 1px solid var(--border);
+    width: 100%;
+    background-color: rgb(31, 33, 41);
+}
+.leaveCardColumn {
+    text-align: left;
+    width: 20%;
+    display: flex;
+    gap: 10px;
+}
+.leaveCardColumn:first-child {
+    color: white;
+}
+.leaveCardColumn:nth-child(2) {
+    width: 40%;
+}
+.colorBand {
+    width: 6px;
+    background-color: red;
+    border-radius: 8px;
+}
