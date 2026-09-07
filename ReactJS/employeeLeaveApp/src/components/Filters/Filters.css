@@ -1,0 +1,25 @@
+.filtersBox {
+    display: flex;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    gap: 12px;
+}
+.filterSearchBox {
+    width: 100%;
+    display: flex;
+}
+.searchImg {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(25, 26, 33);
+    padding: 10px;
+    border-top-left-radius: 12px;
+    border-bottom-left-radius: 12px;
+}
+.filterSearch {
+    width: 100%;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
